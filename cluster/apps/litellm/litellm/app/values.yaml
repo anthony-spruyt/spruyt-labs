@@ -315,7 +315,7 @@ controllers:
       llm-tool-guard:
         image:
           repository: docker.io/aspruyt/llm-tool-guard
-          tag: "1.7.9@sha256:37846c8598c7c665996c33adcc4946d7bf32c12fcf03eabba867d894481c6b60"
+          tag: "1.7.10@sha256:48ca002cce9a15ecb4c76827da85208edd01eba60b9fdf816447146437e64a36"
           pullPolicy: IfNotPresent
         lifecycle:
           preStop:
@@ -1386,7 +1386,7 @@ persistence:
     type: image
     image:
       repository: docker.io/aspruyt/llm-tool-guard-model
-      tag: 1.1.7@sha256:7f982b3899f952f09bf77d633a538d23a65eb60b421546b11f1678d253ff1086
+      tag: 1.1.8@sha256:78f0bc7dfdf00e43248dacd3b2b3705bee5dffa09a8dcdf49a0477004938855d
     pullPolicy: IfNotPresent
     advancedMounts:
       llm-tool-guard:
