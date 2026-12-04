@@ -35,7 +35,7 @@ controllers:
         image:
           repository: ghcr.io/berriai/litellm-non_root
           # renovate: datasource=custom.litellm-middleware-tested depName=ghcr.io/berriai/litellm-non_root
-          tag: "1.110.0@sha256:825dc1814bbdb30f8800ea5f5b8f405a265747c6f3feeb765f28dbcc60049196"
+          tag: "1.110.4@sha256:c626bac46847bc539118c252a63c430728088e1cd0707ca39ff4ed5f7868057a"
           pullPolicy: IfNotPresent
         args:
           - "--config"
