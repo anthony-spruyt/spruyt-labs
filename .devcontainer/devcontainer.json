@@ -53,7 +53,7 @@
       "version": "1.17.2"
     },
     "ghcr.io/devcontainers-extra/features/renovate-cli": {
-      "version": "44.240.0"
+      "version": "44.257.9"
     },
     "ghcr.io/devcontainers-extra/features/sops": {
       "version": "3.13.3"
