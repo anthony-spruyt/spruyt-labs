@@ -92,7 +92,7 @@ vmsingle:
         - ReadWriteOnce
       resources:
         requests:
-          storage: 200Gi
+          storage: 250Gi
 
 alertmanager:
   enabled: true
