@@ -830,6 +830,7 @@ configMaps:
               - unifi_create_firewall_group
               - unifi_create_firewall_policy
               - unifi_create_firewall_zone
+              - unifi_create_ips_suppression
               - unifi_create_nat_rule
               - unifi_create_network
               - unifi_create_oon_policy
@@ -852,6 +853,7 @@ configMaps:
               - unifi_delete_firewall_group
               - unifi_delete_firewall_policy
               - unifi_delete_firewall_zone
+              - unifi_delete_ips_suppression
               - unifi_delete_nat_rule
               - unifi_delete_network
               - unifi_delete_oon_policy
@@ -942,6 +944,7 @@ configMaps:
               - unifi_list_firewall_groups
               - unifi_list_firewall_policies
               - unifi_list_firewall_zones
+              - unifi_list_ips_suppressions
               - unifi_list_nat_rules
               - unifi_list_networks
               - unifi_list_oon_policies
@@ -963,6 +966,7 @@ configMaps:
               - unifi_rename_client
               - unifi_rename_device
               - unifi_reorder_firewall_policies
+              - unifi_set_acl_rule_order
               - unifi_set_client_fixed_ap
               - unifi_set_client_ip_settings
               - unifi_set_device_ip_settings
