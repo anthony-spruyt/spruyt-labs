@@ -1,3 +1,3 @@
 # renovate: depName=anthony-spruyt/enshrouded-livemap datasource=github-release-attachments digest=sha256
-LIVEMAP_VERSION: "v1.10.2"
-LIVEMAP_SHA256: "d95f16a7f95b43ea4f96c90e68f1666f90a65c243d0834b395032271ccbd78b5"
+LIVEMAP_VERSION: "v1.10.3"
+LIVEMAP_SHA256: "7facf0b7b3d80b92b8c2561dce768ff7ff7505acca0c1f21167cfaa004809b7d"
