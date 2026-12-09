@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # renovate: depName=FiloSottile/age datasource=github-releases
-VERSION="v1.3.2"
+VERSION="v1.4.0"
 
 # shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
