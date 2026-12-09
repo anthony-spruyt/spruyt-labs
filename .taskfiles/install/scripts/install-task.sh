@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # renovate: depName=go-task/task datasource=github-releases
-VERSION="v3.54.0"
+VERSION="v3.55.0"
 
 # shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
