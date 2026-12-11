@@ -29,7 +29,7 @@ controllers:
         image:
           repository: docker.io/aspruyt/agent-platform
           # renovate: datasource=docker depName=docker.io/aspruyt/agent-platform
-          tag: "1.27.6@sha256:0be406adf6ca894ea1a7280c8ebeb1d7a1ab1bb0499f257ab1cd541e1d86d7e6"
+          tag: "1.27.7@sha256:0078831d4d336bc528c8d9a82bf4df8646244db6802cfccea9fabb2f066f077d"
           pullPolicy: IfNotPresent
         lifecycle:
           preStop:
