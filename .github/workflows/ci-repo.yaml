@@ -91,7 +91,7 @@ jobs:
       contents: "read"
     env:
       # renovate: datasource=github-releases depName=kubernetes/kubernetes
-      KUBERNETES_VERSION: "1.36.6"
+      KUBERNETES_VERSION: "1.37.3"
     steps:
       - name: Harden Runner
         uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@ec61b0bfe731d060c56f6d2b26e8a24a281db68f # main
