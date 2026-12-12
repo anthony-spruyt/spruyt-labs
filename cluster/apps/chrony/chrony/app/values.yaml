@@ -36,7 +36,7 @@ controllers:
               - ALL
         image:
           repository: docker.io/aspruyt/chrony
-          tag: "5.0.9@sha256:e7baae17ffd2f9896d8399183ed228b78010c18b276764f49cdf1dd3e4956266"
+          tag: "5.0.10@sha256:153a2ac93f061da0365dcd33e93ce8b624baa18d46996a041989edf127fce2fa"
           pullPolicy: IfNotPresent
         ports:
           - containerPort: 1123
