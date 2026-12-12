@@ -65,7 +65,7 @@ controllers:
           AgentPlatform__Role: Worker
           ASPNETCORE_HTTP_PORTS: "8080"
           # renovate: datasource=docker depName=docker.io/aspruyt/claude-agent-read
-          AgentPods__Image: "docker.io/aspruyt/claude-agent-read:1.1.19@sha256:51ee1e6eeb5e401f34b418079e83d7c82af8e5f4158273e1df8e4da001486cf5"
+          AgentPods__Image: "docker.io/aspruyt/claude-agent-read:1.1.20@sha256:3ee2a16373e6e045a56294e8e62f0ab587df6fb5472e41b9a66820bc8e3ffd6a"
           AgentPods__MaxConcurrentActivities: "1"
           AgentPods__Model: opus
           AgentPrompts__Directory: /etc/agent-platform/prompts
