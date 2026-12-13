@@ -173,7 +173,7 @@ web:
   enabled: true
   image:
     repository: temporalio/ui
-    tag: 2.60.0@sha256:8b80702129a0bb3966eac8a5e8b91e7a08fc39e1eb47817ad77d4a70a2049078
+    tag: 2.60.1@sha256:f062bec6eee6cda24a485ebeb36ae89f0927370f92b4c9df84b3c15be9fc338e
   priorityClassName: standard
   resources:
     requests:
