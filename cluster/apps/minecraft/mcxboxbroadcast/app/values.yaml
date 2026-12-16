@@ -45,7 +45,7 @@ controllers:
       main:
         image:
           repository: ghcr.io/mcxboxbroadcast/standalone
-          tag: latest@sha256:6a8c8ad0442f12b6d7cfcafd948c116cd6471429d8ad2254344ec313d9518462
+          tag: latest@sha256:42895d7efaafa053f2368811e10b5fc023b685c9082b56c83b4d6f832801c507
           pullPolicy: IfNotPresent
         env:
           JAVA_TOOL_OPTIONS: "-XX:MaxRAMPercentage=60"
