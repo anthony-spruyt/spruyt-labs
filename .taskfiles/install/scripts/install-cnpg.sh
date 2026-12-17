@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # renovate: depName=cloudnative-pg/cloudnative-pg datasource=github-releases
-VERSION="v1.30.2"
+VERSION="v1.31.0"
 
 # shellcheck source=lib.sh
 source "$(dirname "${BASH_SOURCE[0]}")/lib.sh"
