@@ -43,6 +43,8 @@ No client-side change is needed: `.mcp.json` holds a single `litellm` entry and 
 
 `UNIFI_POLICY_CREATE`, `UNIFI_POLICY_UPDATE` and `UNIFI_POLICY_DELETE` are all `true`; every write goes through the confirm step below.
 
+`unifi_delete_backup` and `unifi_forget_client` are kept out of `allowed_tools` and recorded in `disallowed_tools`, so agents cannot call them.
+
 Mutations require an explicit `confirm=true` argument — all mutating tools default to `confirm=false` and return a preview instead. `UNIFI_TOOL_PERMISSION_MODE` is pinned to `confirm` for that reason; keep it there.
 
 The controller is covered by roughly weekly UniFi OS console backups to the UI account (account.ui.com/backups), the recovery path for a destructive mistake. The Network app's own cloud-backup flag (`get_autobackup_settings`) reads false; that is expected, as the console backup is the cloud copy. There is no undo on the controller side.

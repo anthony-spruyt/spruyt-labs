@@ -845,7 +845,6 @@ configMaps:
               - unifi_create_wlan
               - unifi_delete_acl_rule
               - unifi_delete_ap_group
-              - unifi_delete_backup
               - unifi_delete_client_group
               - unifi_delete_content_filter
               - unifi_delete_dns_record
@@ -863,7 +862,6 @@ configMaps:
               - unifi_delete_wlan
               - unifi_force_provision_device
               - unifi_force_reconnect_client
-              - unifi_forget_client
               - unifi_get_acl_rule_details
               - unifi_get_alerts
               - unifi_get_anomalies
@@ -1024,11 +1022,15 @@ configMaps:
               - unifi_batch_status
               - unifi_configure_port_aggregation
               - unifi_create_voucher
+              - unifi_delete_backup
               - unifi_execute
+              - unifi_forget_client
               - unifi_get_client_sessions
               - unifi_get_pdu_outlets
               - unifi_get_voucher_details
               - unifi_list_legacy_firewall_rules
+              - unifi_list_matter_nodes
+              - unifi_list_thread_networks
               - unifi_list_vouchers
               - unifi_revoke_voucher
               - unifi_set_outlet_state
