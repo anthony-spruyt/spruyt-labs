@@ -27,7 +27,8 @@ create the VPA objects against it, then have the chart adopt and overwrite it wi
 
 ### Webhook certificate
 
-cert-manager owns the webhook cert, not the chart's `certGen` Job. `createSelfSignedIssuer` produces a self-signed `Issuer`, a CA `Certificate`, a CA `Issuer` and the leaf `Certificate` (secret `vpa-tls-certs`), rotating on a 168h/24h schedule. The `MutatingWebhookConfiguration` carries `cert-manager.io/inject-ca-from`, so cainjector maintains the caBundle.
+cert-manager owns the webhook cert; the chart generates no certificate itself (`admissionController.tls.create: false`, required whenever `certManager.enabled` is true). `createSelfSignedIssuer` produces a self-signed `Issuer`, a CA `Certificate`, a CA `Issuer` and the leaf `Certificate` (secret `vpa-tls-certs`), rotating on a 168h/24h schedule.
+The `MutatingWebhookConfiguration` carries `cert-manager.io/inject-ca-from`, so cainjector maintains the caBundle.
 
 The admission controller runs with `--register-webhook=false`; Helm owns `vertical-pod-autoscaler-webhook-config`. If a self-registered `vpa-webhook-config` ever reappears (for example after running the controller with default flags), it is unmanaged, carries a stale caBundle and fails TLS on every pod CREATE - delete it.
 
