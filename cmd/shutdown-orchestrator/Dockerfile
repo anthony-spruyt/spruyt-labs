@@ -1,5 +1,5 @@
 # renovate: depName=golang datasource=docker
-ARG GO_VERSION=1.27.4
+ARG GO_VERSION=1.27.5
 FROM golang:${GO_VERSION}-alpine AS builder
 
 ARG VERSION=dev
