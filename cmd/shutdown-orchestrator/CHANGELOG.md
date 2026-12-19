@@ -1,5 +1,17 @@
 # Changelog
 
+## [1.1.34](https://github.com/anthony-spruyt/spruyt-labs/compare/shutdown-orchestrator/v1.1.33...shutdown-orchestrator/v1.1.34) (2026-12-19)
+
+
+### Dependencies
+
+* **deps:** update container image gcr.io/distroless/static to 8ce6dd8 ([#4450](https://github.com/anthony-spruyt/spruyt-labs/issues/4450)) ([b0f5c13](https://github.com/anthony-spruyt/spruyt-labs/commit/b0f5c13358d53ad3f034592790e03e49fcd0f0e6))
+* **deps:** update container image gcr.io/distroless/static to aafe993 ([#4336](https://github.com/anthony-spruyt/spruyt-labs/issues/4336)) ([dba752a](https://github.com/anthony-spruyt/spruyt-labs/commit/dba752a09172fa2839c22e4c55ff52e1e165efff))
+* **deps:** update container image golang to v1.27.4 ([#4356](https://github.com/anthony-spruyt/spruyt-labs/issues/4356)) ([6437b1a](https://github.com/anthony-spruyt/spruyt-labs/commit/6437b1a31f9220abcbf07f20e0d429699167c7f0))
+* **deps:** update container image golang to v1.27.5 ([#4650](https://github.com/anthony-spruyt/spruyt-labs/issues/4650)) ([89ec652](https://github.com/anthony-spruyt/spruyt-labs/commit/89ec652d4ef94ba3daebc219e5a89704155cf175))
+* **deps:** update module golang.org/x/crypto to v0.59.0 [security] ([#4304](https://github.com/anthony-spruyt/spruyt-labs/issues/4304)) ([cdc9a49](https://github.com/anthony-spruyt/spruyt-labs/commit/cdc9a492917bbed07463c96d053c069fbb301aa3))
+* **deps:** update module golang.org/x/net to v0.64.0 [security] ([#4611](https://github.com/anthony-spruyt/spruyt-labs/issues/4611)) ([85878e8](https://github.com/anthony-spruyt/spruyt-labs/commit/85878e8bc414b46d659a298086f3f559d739dc22))
+
 ## [1.1.33](https://github.com/anthony-spruyt/spruyt-labs/compare/shutdown-orchestrator/v1.1.32...shutdown-orchestrator/v1.1.33) (2026-11-13)
 
 
