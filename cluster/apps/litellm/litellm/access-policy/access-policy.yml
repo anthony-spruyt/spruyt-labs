@@ -9,7 +9,9 @@ teams:
     models:
       - claude-haiku-5-5
       - claude-opus-5-5
+      - claude-opus-5-6
       - claude-sonnet-5-5
+      - claude-sonnet-5-6
   - team_id: 1b35b13e-850a-4112-b1e1-c23d9a7e5994
     team_alias: claude-agents-read
     models:

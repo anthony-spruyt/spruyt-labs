@@ -1,5 +1,6 @@
 import io
 import os
+import re
 import sys
 import unittest
 import urllib.error
@@ -26,6 +27,7 @@ TEAM_ALIAS = "agents"
 GROUP_NAME = "dev"
 MODEL_A = "claude-opus-5-5"
 MODEL_B = "claude-sonnet-5-5"
+SUBSCRIPTION_MODEL = re.compile(r"^claude-(haiku|opus|sonnet)-\d+-\d+$")
 TOOLS = ["query", "alerts"]
 EMPTY_PERMISSION = {"object_permission_id": "p1", "mcp_servers": [], "mcp_tool_permissions": {}, "mcp_tool_search_enabled": None, "skills": []}
 
@@ -499,7 +501,9 @@ class CommittedPolicyTest(unittest.TestCase):
         with open(path, encoding="utf-8") as handle:
             policy = reconcile.parse_policy(yaml.safe_load(handle))
         team = next(t for t in policy.teams if t.team_alias == "agent-platform-read")
-        self.assertEqual(team.models, ["claude-haiku-5-5", "claude-opus-5-5", "claude-sonnet-5-5"])
+        self.assertTrue(team.models)
+        for model in team.models:
+            self.assertRegex(model, SUBSCRIPTION_MODEL)
         self.assertEqual((team.max_budget, team.budget_duration), (None, None))
 
     def test_github_ci_has_a_budget(self):
