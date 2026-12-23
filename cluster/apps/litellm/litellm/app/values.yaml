@@ -3,10 +3,11 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/bjw-s-labs/helm-charts/refs/heads/main/charts/library/common/values.schema.json
 defaultPodOptions:
   priorityClassName: standard
+  # LiteLLM images before 1.111.0 default to root; 65532 is upstream's non-root uid.
   securityContext:
-    runAsUser: 65534
-    runAsGroup: 65534
-    fsGroup: 65534
+    runAsUser: 65532
+    runAsGroup: 65532
+    fsGroup: 65532
     fsGroupChangePolicy: "OnRootMismatch"
     runAsNonRoot: true
     seccompProfile:
@@ -21,15 +22,6 @@ controllers:
       maxSurge: 1
       maxUnavailable: 0
     pod:
-      # Images before 1.111.0 default to root; 65532 is upstream's non-root uid.
-      securityContext:
-        runAsUser: 65532
-        runAsGroup: 65532
-        fsGroup: 65532
-        fsGroupChangePolicy: "OnRootMismatch"
-        runAsNonRoot: true
-        seccompProfile:
-          type: RuntimeDefault
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
