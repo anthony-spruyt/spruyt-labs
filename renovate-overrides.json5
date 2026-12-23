@@ -107,7 +107,9 @@
         "temporalio/server",
         "temporalio/admin-tools"
       ],
-      "groupName": "temporal server and admin-tools"
+      "groupName": "temporal server and admin-tools",
+      // Each image clears the release age on its own, so wait until both are eligible.
+      "minimumGroupSize": 2
     },
     {
       "description": "Fetch mcp-header-proxy release notes from its own repo. Ref #3274",
