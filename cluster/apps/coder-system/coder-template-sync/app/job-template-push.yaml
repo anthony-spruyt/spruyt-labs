@@ -32,7 +32,7 @@ spec:
       restartPolicy: Never
       containers:
         - name: push
-          image: docker.io/aspruyt/coder-gitops:1.0.35@sha256:06fed7b1ae4ec7116aedf6df09ac7b282848fd2b8478467b509eac702b7da174
+          image: docker.io/aspruyt/coder-gitops:1.0.36@sha256:b88ec6896c9ef89499a6bbb77c5a1cc5456a5bc4b2f97186acd2a1dd10d033a4
           command: ["/usr/local/bin/push-templates.sh"]
           env:
             - name: CODER_URL

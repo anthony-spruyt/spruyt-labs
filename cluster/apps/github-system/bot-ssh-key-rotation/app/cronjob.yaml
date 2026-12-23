@@ -30,7 +30,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: rotate-ssh-key
-              image: docker.io/aspruyt/ssh-key-rotation:2.0.15@sha256:e6c7148887767ef6f81cda441cbedb1bc7c86380612e16cf74050af103c1597e
+              image: docker.io/aspruyt/ssh-key-rotation:2.0.16@sha256:b716af7d9cb7656707d8b5ef15a6bc8dc4434d13953b9c6715e48a1d69d1a514
               env:
                 - name: GITHUB_PAT
                   valueFrom:
