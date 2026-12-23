@@ -8,8 +8,6 @@ MCP server giving Claude read access to VictoriaTraces spans.
 
 Reached only through the LiteLLM MCP gateway at `http://mcp-victoriatraces.observability.svc:8080/mcp` (streamable HTTP). The server is declared in the LiteLLM `config.yaml` (`mcp_servers.victoriatraces`) and granted to keys/teams in LiteLLM; the only ingress this pod accepts is from LiteLLM.
 
-The image is published under `ghcr.io/victoriametrics-community/`, not `ghcr.io/victoriametrics/` like the logs and metrics MCPs.
-
 ## Troubleshooting
 
 1. **`victoriatraces-*` tools missing in Claude Code**
