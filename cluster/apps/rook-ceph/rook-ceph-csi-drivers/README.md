@@ -41,8 +41,8 @@ Driver names keep the `rook-ceph.` prefix to match existing StorageClasses and V
 
 3. **rbd Driver patch fails: `spec.encryption.configMapName: Required value`**
 
-   - **Symptom**: Chart 1.0.1 renders `spec.encryption.configMapRef`, but the Driver CRD bundled with rook-ceph-operator only accepts `spec.encryption.configMapName`. CRD validation fails and wedges the rbd controller plugin. CephFS is unaffected (no encryption block).
-   - **Resolution**: A `postRenderers` patch in `app/release.yaml` rewrites the field to `configMapName` (#2208). Keep encryption - encrypted RBD StorageClasses depend on it. Remove the patch once the chart renders `configMapName`.
+   - **Symptom**: Charts up to 1.1.0 render `spec.encryption.configMapRef`, but the Driver CRD bundled with rook-ceph-operator only accepts `spec.encryption.configMapName`. CRD validation fails and wedges the rbd controller plugin. CephFS is unaffected (no encryption block).
+   - **Resolution**: Use chart 1.1.1 or newer, which renders `configMapName`; the values key stays `configMapRef`. Keep encryption - encrypted RBD StorageClasses depend on it (#2208).
 
 4. **rbd controller plugin stuck 0/2: `serviceaccount "rbd-ctrlplugin-sa" not found`**
 
