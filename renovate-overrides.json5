@@ -7,7 +7,7 @@
       "defaultRegistryUrlTemplate": "https://raw.githubusercontent.com/anthony-spruyt/litellm-middleware/main/litellm-image.yaml",
       "format": "yaml",
       "transformTemplates": [
-        "( $m := $match(image, /^ghcr\\.io\\/berriai\\/litellm-non_root:([^@\\s]+)@(sha256:[a-f0-9]{64})$/); $tested := { \"version\": $m.groups[0], \"digest\": $m.groups[1] }; { \"releases\": $m.groups[0] = \"{{{currentValue}}}\" ? [$tested] : [$tested, { \"version\": \"{{{currentValue}}}\", \"digest\": \"\" }], \"sourceUrl\": \"https://github.com/BerriAI/litellm\" } )"
+        "( $m := $match(image, /^ghcr\\.io\\/berriai\\/litellm:([^@\\s]+)@(sha256:[a-f0-9]{64})$/); $tested := { \"version\": $m.groups[0], \"digest\": $m.groups[1] }; { \"releases\": $m.groups[0] = \"{{{currentValue}}}\" ? [$tested] : [$tested, { \"version\": \"{{{currentValue}}}\", \"digest\": \"\" }], \"sourceUrl\": \"https://github.com/BerriAI/litellm\" } )"
       ]
     }
   },
@@ -48,7 +48,7 @@
         "docker"
       ],
       "matchPackageNames": [
-        "ghcr.io/berriai/litellm-non_root"
+        "ghcr.io/berriai/litellm"
       ],
       "enabled": false
     },
@@ -205,7 +205,7 @@
         "docker"
       ],
       "matchPackageNames": [
-        "ghcr.io/berriai/litellm-non_root",
+        "ghcr.io/berriai/litellm",
         "docker.io/aspruyt/litellm-middleware"
       ],
       "groupName": "litellm",

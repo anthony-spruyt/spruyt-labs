@@ -21,6 +21,15 @@ controllers:
       maxSurge: 1
       maxUnavailable: 0
     pod:
+      # Images before 1.111.0 default to root; 65532 is upstream's non-root uid.
+      securityContext:
+        runAsUser: 65532
+        runAsGroup: 65532
+        fsGroup: 65532
+        fsGroupChangePolicy: "OnRootMismatch"
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       affinity:
         podAntiAffinity:
           requiredDuringSchedulingIgnoredDuringExecution:
@@ -33,9 +42,9 @@ controllers:
     containers:
       litellm:
         image:
-          repository: ghcr.io/berriai/litellm-non_root
-          # renovate: datasource=custom.litellm-middleware-tested depName=ghcr.io/berriai/litellm-non_root
-          tag: "1.110.4@sha256:c626bac46847bc539118c252a63c430728088e1cd0707ca39ff4ed5f7868057a"
+          repository: ghcr.io/berriai/litellm
+          # renovate: datasource=custom.litellm-middleware-tested depName=ghcr.io/berriai/litellm
+          tag: "1.110.4@sha256:b24ca460c3793d8122b530a6fc569f73b9017e049b21681c13571a9501d11d4e"
           pullPolicy: IfNotPresent
         args:
           - "--config"
