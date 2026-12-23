@@ -15,7 +15,7 @@ spec:
         namespace: flux-system
   interval: 4h
   # Force-applies over rook's own SSA values (e.g. deployCsiAddons), which a helm upgrade leaves
-  # in place; needs the empty resource subkeys in values.yaml to pass the dry-run. Ref #2213
+  # in place. Ref #2213
   driftDetection:
     mode: enabled
   valuesFrom:
