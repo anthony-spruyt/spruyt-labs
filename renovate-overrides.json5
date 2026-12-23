@@ -98,6 +98,18 @@
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>2)\\.(?<patch>\\d+)$"
     },
     {
+      // Apart, the server can roll before admin-tools has migrated the schema it needs.
+      "description": "Update Temporal server and admin-tools together. Ref #4677",
+      "matchDatasources": [
+        "docker"
+      ],
+      "matchPackageNames": [
+        "temporalio/server",
+        "temporalio/admin-tools"
+      ],
+      "groupName": "temporal server and admin-tools"
+    },
+    {
       "description": "Fetch mcp-header-proxy release notes from its own repo. Ref #3274",
       "matchDatasources": [
         "docker"
