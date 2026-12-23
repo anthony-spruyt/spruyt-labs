@@ -21,7 +21,7 @@ spec:
           serviceAccountName: oauth-secret-rotation
           containers:
             - name: rotate-secrets
-              image: alpine/k8s:1.36.6@sha256:d9cb78be55e6e47c54e8a77bbf35ef87e98e5a03fbe5db7654d28bb78cc7d57e
+              image: alpine/k8s:1.37.4@sha256:cab28545efcaa712d0493994d01040683f625ee4db65aa43c37d8e666a65a887
               command:
                 - /bin/sh
                 - -c
