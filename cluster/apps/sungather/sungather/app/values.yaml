@@ -22,7 +22,7 @@ controllers:
       app:
         image:
           repository: docker.io/aspruyt/sungather
-          tag: 3.0.13@sha256:180f8c2907bdc2f5ae33f8771cabd1755456143d5ad8d0ab2de36a25601010f4
+          tag: 3.0.14@sha256:eacd36d8f09e6901911dc7e68f47dacde34a7fe989b1a69274b1e2e61e64765d
           pullPolicy: IfNotPresent
         env:
           TZ: ${TIMEZONE}

@@ -80,7 +80,7 @@ spec:
                   spec:
                     containers:
                       - name: mcp-header-proxy
-                        image: docker.io/aspruyt/mcp-header-proxy:1.0.5@sha256:b6987b139e81ee2f71a613892c067a5fb1dbbc16d68c5522dae8ddae1b6575e9
+                        image: docker.io/aspruyt/mcp-header-proxy:1.0.6@sha256:ce0e4bab17bc1962c6d794a52971816afe5076acfbed96d7fb20034cde2e7076
                         env:
                           - name: UPSTREAM_URL
                             value: http://localhost:5678
