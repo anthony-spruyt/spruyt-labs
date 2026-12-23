@@ -29,7 +29,7 @@ controllers:
       app:
         image:
           repository: docker.io/aspruyt/shutdown-orchestrator
-          tag: 1.1.33@sha256:03c8793b2e3de23f3f0af2a9c2569073b6e9fb2ef4fe54167627f0f191b7d00b
+          tag: 1.1.34@sha256:c9de2b4acd3433fde1ad451c7edc885ccc55e7b3ce74db3e023f72955c3425b9
           pullPolicy: IfNotPresent
         env:
           - name: NUT_SERVER
