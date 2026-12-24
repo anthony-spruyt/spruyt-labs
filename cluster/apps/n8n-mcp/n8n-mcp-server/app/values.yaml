@@ -18,7 +18,7 @@ controllers:
       copy-db:
         image:
           repository: ghcr.io/czlonkowski/n8n-mcp
-          tag: "2.107.0@sha256:49625a01a19374adb79c14553e56d404bd22605bfccf3f4bc7128a0b841607a6"
+          tag: "2.108.0@sha256:e7c6e7e0003e677353f72698af25b1c90828d1350d5b46ec7de6d0db104f8d5f"
           pullPolicy: IfNotPresent
         command: ["cp", "/app/data/nodes.db", "/mnt/data/nodes.db"]
         securityContext:
@@ -31,7 +31,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/czlonkowski/n8n-mcp
-          tag: "2.107.0@sha256:49625a01a19374adb79c14553e56d404bd22605bfccf3f4bc7128a0b841607a6"
+          tag: "2.108.0@sha256:e7c6e7e0003e677353f72698af25b1c90828d1350d5b46ec7de6d0db104f8d5f"
           pullPolicy: IfNotPresent
         env:
           - name: MCP_MODE
