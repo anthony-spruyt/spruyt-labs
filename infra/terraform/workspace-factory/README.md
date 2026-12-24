@@ -78,18 +78,11 @@ Before triggering any runs, configure a Variable Set in Terraform Cloud:
 
 ### terraform-mcp Token
 
-`tfe_team_token.terraform_mcp` mints an **owners** team token (the free plan has no custom teams) for the in-cluster terraform-mcp server. The token value is stored in this workspace's state. Bumping `terraform_mcp_token_expired_at` replaces it, and the old token is revoked first, so terraform-mcp is down until its SOPS secret is rewritten. See
-[terraform-mcp README](../../../cluster/apps/terraform-mcp/terraform-mcp/README.md) for the rotation command.
+The in-cluster terraform-mcp server's token is created in HCP Terraform; see the [terraform-mcp README](../../../cluster/apps/terraform-mcp/terraform-mcp/README.md#operations).
 
 ### Triggering Runs
 
 Push any changes to the configured VCS branch (for example, `main`); Terraform Cloud will automatically queue runs for all configured workspaces.
-
-### Post-Run Actions
-
-After runs complete, review the following outputs in the Terraform Cloud UI or via the Terraform CLI:
-
-- Other workspace-specific outputs in [outputs.tf](outputs.tf)
 
 ## Linting
 

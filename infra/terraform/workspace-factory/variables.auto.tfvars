@@ -1,4 +1,4 @@
-aws_region                                 = "ap-southeast-4" # ap-southeast-2 = Sydney ; ap-southeast-4 = Melbourne
+aws_region                                 = "ap-southeast-4"
 tfc_aws_audience                           = "aws.workload.identity"
 tfc_hostname                               = "app.terraform.io"
 tfc_organization_name                      = "spruyt-labs"
@@ -22,4 +22,3 @@ cloudflare_tfc_workspace_name              = "cloudflare"
 cloudflare_tfc_working_directory           = "infra/terraform/cloudflare"
 cloudflare_tfc_trigger_pattern             = "infra/terraform/cloudflare/**"
 cloudflare_tfc_variables_version           = 2
-terraform_mcp_token_expired_at             = "2027-10-05T00:00:00Z"

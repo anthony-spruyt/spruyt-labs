@@ -11,7 +11,7 @@ The repo is public, so the account ID, zone name, and domain-identifying DNS tok
 | File                | Resources                                                                                  |
 | ------------------- | ------------------------------------------------------------------------------------------ |
 | `tunnel.tf`         | Tunnel `spruyt-labs-01`, its remote ingress config, and one proxied CNAME per route        |
-| `access.tf`         | Access application, policy and service token that gate the `litellm` host for CI           |
+| `access.tf`         | Access application and policy that gate the `litellm` host for CI                          |
 | `dns.tf`            | Static DNS records (Brevo, SPF, DMARC, site verification, Home Assistant, game servers)    |
 | `rulesets.tf`       | Custom firewall rules, rate limiting, cache rules, redirect rules                          |
 | `zone-settings.tf`  | Security and TLS zone settings                                                             |
@@ -39,9 +39,10 @@ The blog host is the zone apex. Besides the exemptions above, `rulesets.tf` also
 GitHub-hosted runners reach the `litellm` host through the tunnel. On the LAN the same hostname resolves straight to Traefik, so none of this applies there.
 
 - `rulesets.tf`: from the internet only `/v1/messages`, `/v1/messages/count_tokens`, `/v1/chat/completions` and `/health/liveliness` pass (lower-cased, URL-decoded exact match). This lives in the "Block non-AU traffic, bots, and non-API LiteLLM paths" rule, whose country condition skips this host; the bot condition still applies.
-- `access.tf`: a self-hosted Access application on the host whose only policy allows the `litellm-ci` service token (`non_identity` decision). The token never expires; rotate it by bumping `client_secret_version` and setting `previous_client_secret_expires_at` on the token (the provider requires both).
+- `access.tf`: a self-hosted Access application on the host whose only policy allows the `litellm-ci` service token (`non_identity` decision).
+- Prerequisite: create the service token `litellm-ci`, with a non-expiring duration, in Cloudflare Zero Trust (Access, service tokens). Terraform looks it up by name. Rotate it there, then update the CI secrets.
 - `tunnel.tf`: the `litellm` ingress rule and CNAME `depends_on` the Access application and the firewall ruleset, so a failed create of either leaves the host unrouted. This also orders every other route change after them.
-- The `litellm_ci_access_client_id` and `litellm_ci_access_client_secret` (sensitive) outputs hold the `CF-Access-Client-Id` / `CF-Access-Client-Secret` values. Read them from the workspace outputs and store them as CI secrets; see the [LiteLLM README](../../../cluster/apps/litellm/README.md#external-access-for-ci).
+- CI secrets hold the token's `CF-Access-Client-Id` / `CF-Access-Client-Secret` values; see the [LiteLLM README](../../../cluster/apps/litellm/README.md#external-access-for-ci). Cloudflare shows the client secret when the token is created or rotated, and the `litellm_ci_access_client_id` output also holds the client ID.
 
 `tunnel.tf` also gives the `litellm` route a path regex, so cloudflared answers 404 for any other path, and enables `origin_request.access` with the Access application's audience tag, so cloudflared itself rejects requests without a valid Access token. The team name comes from the `cloudflare_zero_trust_organization` data source.
 
@@ -72,7 +73,7 @@ When the home IP changes, update `cloudflare_home_ip` on workspace-factory, bump
 
 ### API token permissions
 
-- Account: `Cloudflare Tunnel:Edit`, `Access: Apps and Policies:Edit`, `Access: Service Tokens:Edit`, `Access: Organizations, Identity Providers, and Groups:Read`
+- Account: `Cloudflare Tunnel:Edit`, `Access: Apps and Policies:Edit`, `Access: Service Tokens:Read`, `Access: Organizations, Identity Providers, and Groups:Read`
 - Zone: `Zone:Read`, `DNS:Edit`, `Zone Settings:Edit`, `Zone WAF:Edit`, `Cache Rules:Edit`, `Single Redirect:Edit`, `Bot Management:Edit`
 
 ## Adding a tunnel route

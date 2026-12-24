@@ -6,10 +6,21 @@ locals {
   access_team_name = trimsuffix(data.cloudflare_zero_trust_organization.this.auth_domain, ".cloudflareaccess.com")
 }
 
-resource "cloudflare_zero_trust_access_service_token" "litellm_ci" {
+removed {
+  from = cloudflare_zero_trust_access_service_token.litellm_ci
+
+  lifecycle {
+    destroy = false
+  }
+}
+
+# The name filter also matches partial names, and the lookup errors unless exactly one token matches
+data "cloudflare_zero_trust_access_service_token" "litellm_ci" {
   account_id = var.cloudflare_account_id
-  name       = "litellm-ci"
-  duration   = "forever"
+
+  filter = {
+    name = "litellm-ci"
+  }
 }
 
 resource "cloudflare_zero_trust_access_policy" "litellm_ci" {
@@ -19,7 +30,7 @@ resource "cloudflare_zero_trust_access_policy" "litellm_ci" {
 
   include = [
     {
-      service_token = { token_id = cloudflare_zero_trust_access_service_token.litellm_ci.id }
+      service_token = { token_id = data.cloudflare_zero_trust_access_service_token.litellm_ci.id }
     },
   ]
 }

@@ -6,30 +6,27 @@ Gives agents read access to TFC workspaces, runs and plan/apply logs, and lets t
 
 ## Prerequisites
 
-- `TFE_TOKEN` in `app/terraform-mcp-secrets.sops.yaml` is an **owners** team token minted by `tfe_team_token.terraform_mcp` in `infra/terraform/workspace-factory`. The free TFC plan has no custom teams, so no narrower token can apply runs.
+- `TFE_TOKEN` in `app/terraform-mcp-secrets.sops.yaml` is an **owners** team token created in HCP Terraform (see Operations). The free TFC plan has no custom teams, so no narrower token can apply runs.
 
 ## Operations
 
 - Declared as `mcp_servers.terraform` in the LiteLLM `config.yaml`, pointing at `http://terraform-mcp.terraform-mcp.svc:8080/mcp`; see [litellm README](../../litellm/README.md#mcp-servers). `ENABLE_TF_OPERATIONS=true` and `--toolsets=all` expose every tool, including deletes and `force_unlock_workspace`. Restrict tools per key or team with LiteLLM access groups, not in this pod.
 
-- **Token rotation** (also needed before it expires): bump `terraform_mcp_token_expired_at` in `infra/terraform/workspace-factory/variables.auto.tfvars`, push, and apply the `workspace-factory` run. Then rewrite the secret from the repo root without printing the token:
+- **Create or rotate the token** (also needed before it expires):
 
-  ```bash
-  terraform -chdir=infra/terraform/workspace-factory init
-  kubectl create secret generic terraform-mcp-secrets \
-    --from-literal=TFE_TOKEN="$(terraform -chdir=infra/terraform/workspace-factory output -raw terraform_mcp_tfc_token)" \
-    --dry-run=client -o yaml \
-    | sops -e --filename-override cluster/apps/terraform-mcp/terraform-mcp/app/terraform-mcp-secrets.sops.yaml /dev/stdin \
-    > cluster/apps/terraform-mcp/terraform-mcp/app/terraform-mcp-secrets.sops.yaml
-  ```
+  1. In HCP Terraform, open Organization settings -> API tokens -> Team Tokens. Create a token for team `owners` with description `terraform-mcp` and an expiry date. Descriptions are unique per team, so when rotating, delete the existing `terraform-mcp` token first; its TFC tools fail until the steps below are done.
+  2. From the repo root, run `sops cluster/apps/terraform-mcp/terraform-mcp/app/terraform-mcp-secrets.sops.yaml` and set `TFE_TOKEN`.
+  3. Commit, push, and once Flux has reconciled, restart the deployment:
 
-  Commit, push, and restart the deployment to pick up the new token.
+     ```bash
+     kubectl rollout restart deployment/terraform-mcp -n terraform-mcp
+     ```
 
 ## Troubleshooting
 
 1. **Every TFC tool returns 401**
-   - **Cause**: The team token expired or was regenerated outside Terraform.
-   - **Fix**: Follow the token rotation steps above.
+   - **Cause**: The team token expired or was deleted.
+   - **Fix**: Follow the create or rotate steps above.
 
 ## References
 
