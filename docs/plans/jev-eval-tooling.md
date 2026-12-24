@@ -185,12 +185,12 @@ The run stops as soon as the result is decided, and cancels calls in flight (one
    - An absent `reviewers` (or `preventSelfReview`) is unmanaged, unlike an absent `deploymentBranchPolicy`, which `diff.ts:96-147` manages. The sync leaves the existing value, and the PUT (`:67-77`) echoes the reviewers and `prevent_self_review` that `list` read, so a policy change keeps them.
    - Tests, including one that proves xfg `integration`'s hand-set reviewers survive a sync, and docs, then a release. repo-operator picks it up through Renovate.
 3. spruyt-labs `infra/terraform/cloudflare/`:
-   - `access.tf`: service token `agent_platform_eval`, a `non_identity` policy for it, and Access app `litellm_eval` on `${litellm_host}/v1/systemone` with only that policy and `service_auth_401_redirect = true`, as on the host app (`:34`). In Access the more specific path wins and inherits nothing from the host app (Cloudflare app-path docs), so only the eval token passes on that path.
+   - `access.tf`: a name lookup of service token `agent_platform_eval` (created by hand before the plan, like `litellm-ci`), a `non_identity` policy for it, and Access app `litellm_eval` on `${litellm_host}/v1/systemone` with only that policy and `service_auth_401_redirect = true`, as on the host app (`:34`). In Access the more specific path wins and inherits nothing from the host app (Cloudflare app-path docs), so only the eval token passes on that path.
      The `litellm` app keeps only `litellm_ci`.
    - `tunnel.tf`: a second litellm route for `^/v1/systemone$` whose `aud_tag` is the eval app alone, ahead of the CI route. `tunnel_hostnames` (`:74-76`) is keyed by subdomain, so it is built from the distinct subdomains. `depends_on` (`:108-112`) adds the eval app.
    - `rulesets.tf`: a new `litellm_eval_paths`, joined to the CI paths in the block rule (`:95-97`).
    - The eval key's `rpm_limit` caps its request rate (§10 step 4).
-   - `outputs.tf`: `agent_platform_eval_access_client_id` and `agent_platform_eval_access_client_secret` (sensitive), like `:11-20`. Update README `:41-44`.
+   - `outputs.tf`: `agent_platform_eval_access_client_id`, like `litellm_ci_access_client_id`. Update the README's CI access section.
    - The workspace has no auto-apply, so the run is confirmed once the plan shows only these changes.
 4. spruyt-labs `cluster/apps/litellm/litellm/access-policy/`:
    - `access-policy.yml` gets team `jev-eval`: a new UUID, `models: [jev-1.14.0]`, `max_budget: 20`, `budget_duration: 30d`. CI needs only the Jev models; labelling and tuning run locally on the devcontainer key.
@@ -206,7 +206,7 @@ The run stops as soon as the result is decided, and cancels calls in flight (one
    - Update `cluster/apps/litellm/README.md:22,82-90,121`. Run qa-validator before the commit and cluster-validator after the push.
 5. Owner steps, after 3 and 4. Each handles a secret value, which no agent may read or set:
    1. Create key `agent-platform-eval` in the LiteLLM UI with team `jev-eval` (the Job sets the rest). Once the Job's `/key/info` log line shows team `jev-eval`, the one route and the budget, store it as `LITELLM_EVAL_API_KEY` in repo-operator's `production` environment. LiteLLM shows the value once, to whoever creates the key.
-   2. Read the two new TFC outputs and store them there as `CF_ACCESS_EVAL_CLIENT_ID` and `CF_ACCESS_EVAL_CLIENT_SECRET`, the path xfg's token takes.
+   2. Store the client ID and secret of the `agent_platform_eval` service token (step 3) there as `CF_ACCESS_EVAL_CLIENT_ID` and `CF_ACCESS_EVAL_CLIENT_SECRET`, the path xfg's token takes.
    3. OK the xfg feature (§10 step 2). Without it, the owner sets the `eval` reviewer and `prevent_self_review` by hand once, as on xfg `integration` today, and `guard` and `eval-drift.yaml` hold them.
 6. repo-operator:
    - `.github/workflows/ci.yaml` (repo-owned, `createOnly`): "Apply Secrets Sync" (`:285-300`) passes the three new secrets.
