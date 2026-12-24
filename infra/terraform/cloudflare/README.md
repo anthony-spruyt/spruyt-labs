@@ -53,6 +53,7 @@ The "Allow GitHub Webhooks" rule applies only to the `flux-webhook`, `hooks` and
 - **Email Routing** MX and DKIM records (read-only, owned by Email Routing) and routing rules (contain personal addresses). Manage in the dashboard.
 - **cert-manager DNS01 API token** (`solver-secrets`). Creating API tokens needs token-admin permissions this workspace does not have. Create it by hand with `Zone:DNS:Edit` and `Zone:Read`.
 - **Tunnel secret**. `tunnel_secret` is ignored; the connector token lives in `cluster/apps/cloudflare-system/cloudflared/app/cloudflared-secrets.sops.yaml`.
+- **Access service token `litellm-ci`**. Created by hand in Zero Trust; `access.tf` only looks it up.
 - **external-dns** does not touch Cloudflare (it only writes to Technitium), so there is no record ownership conflict.
 
 ## Variables

@@ -6,7 +6,7 @@ Gives agents read access to TFC workspaces, runs and plan/apply logs, and lets t
 
 ## Prerequisites
 
-- `TFE_TOKEN` in `app/terraform-mcp-secrets.sops.yaml` is an **owners** team token created in HCP Terraform (see Operations). The free TFC plan has no custom teams, so no narrower token can apply runs.
+- `TFE_TOKEN` in `app/terraform-mcp-secrets.sops.yaml` is an **owners** team token created in HCP Terraform (see Operations).
 
 ## Operations
 

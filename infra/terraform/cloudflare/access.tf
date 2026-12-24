@@ -21,6 +21,13 @@ data "cloudflare_zero_trust_access_service_token" "litellm_ci" {
   filter = {
     name = "litellm-ci"
   }
+
+  lifecycle {
+    postcondition {
+      condition     = self.name == "litellm-ci"
+      error_message = "The service token named exactly litellm-ci was not found."
+    }
+  }
 }
 
 resource "cloudflare_zero_trust_access_policy" "litellm_ci" {
