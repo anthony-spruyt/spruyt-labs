@@ -19,4 +19,4 @@ spec:
           cpu: 1m
           memory: 1Mi
         maxAllowed:
-          memory: 192Mi
+          memory: 384Mi

@@ -180,13 +180,14 @@ cephClusterSpec: # TODO: Migrate to CRD https://rook.io/docs/rook/v1.9/ceph-clus
         memory: 6Gi
       requests:
         cpu: 100m
-        memory: 768Mi
+        memory: 1Gi
     mon:
+      # Must exceed mon_memory_target (default 2Gi), or the mon gets OOM killed
       limits:
-        memory: 2Gi
+        memory: 3Gi
       requests:
         cpu: 100m
-        memory: 512Mi
+        memory: 1Gi
     osd:
       limits:
         memory: 4Gi

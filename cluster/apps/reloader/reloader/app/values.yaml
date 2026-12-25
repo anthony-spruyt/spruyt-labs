@@ -18,7 +18,7 @@ reloader:
           - ALL
     resources:
       limits:
-        memory: 192Mi
+        memory: 384Mi
       requests:
         cpu: 10m
         memory: 128Mi

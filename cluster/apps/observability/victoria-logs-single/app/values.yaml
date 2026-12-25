@@ -153,14 +153,10 @@ server:
                 app.kubernetes.io/name: vmsingle
             topologyKey: kubernetes.io/hostname
   #
-  ## -- Additional environment variables (ex.: secret tokens, flags). Details are [here](https://github.com/VictoriaMetrics/VictoriaMetrics#environment-variables)
-  #env: []
-  #
-  ## -- Specify alternative source for env variables
-  #envFrom:
-  #  []
-  #  #- configMapRef:
-  #  #    name: special-config
+  # Ingest buffers are per CPU; drop the cap once VictoriaMetrics/VictoriaLogs#596 is fixed
+  env:
+    - name: GOMAXPROCS
+      value: "4"
   #
   ## -- Container workdir
   #containerWorkingDir: ""
@@ -196,16 +192,9 @@ server:
     # -- Size of the volume. Should be calculated based on the logs you send and retention policy you set.
     size: 30Gi
 
-  # -- StatefulSet/Deployment additional labels
-  #extraLabels: {}
-  # -- Pod's additional labels
-  #podLabels: {}
-  # -- Pod's annotations
-  #podAnnotations: {}
-
   resources:
     limits:
-      memory: 1536Mi
+      memory: 3Gi
     requests:
       cpu: 80m
       memory: 768Mi

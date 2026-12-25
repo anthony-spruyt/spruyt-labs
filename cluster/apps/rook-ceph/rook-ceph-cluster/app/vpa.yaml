@@ -48,7 +48,7 @@ spec:
           cpu: 1m
           memory: 1Mi
         maxAllowed:
-          memory: 2Gi
+          memory: 3Gi
       - containerName: log-collector
         controlledValues: "RequestsOnly"
         minAllowed:
@@ -77,7 +77,7 @@ spec:
           cpu: 1m
           memory: 1Mi
         maxAllowed:
-          memory: 2Gi
+          memory: 3Gi
       - containerName: log-collector
         controlledValues: "RequestsOnly"
         minAllowed:
@@ -106,7 +106,7 @@ spec:
           cpu: 1m
           memory: 1Mi
         maxAllowed:
-          memory: 2Gi
+          memory: 3Gi
       - containerName: log-collector
         controlledValues: "RequestsOnly"
         minAllowed:
