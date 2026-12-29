@@ -30,7 +30,7 @@ spec:
           restartPolicy: Never
           containers:
             - name: rotate
-              image: docker.io/aspruyt/coder-gitops:1.0.36@sha256:b88ec6896c9ef89499a6bbb77c5a1cc5456a5bc4b2f97186acd2a1dd10d033a4
+              image: docker.io/aspruyt/coder-gitops:1.0.37@sha256:927462f5c299a34e4ea64fc32bfa31c85dd4369952876d7089111162d851d92b
               command: ["/usr/local/bin/rotate-token.sh"]
               env:
                 - name: CODER_URL
