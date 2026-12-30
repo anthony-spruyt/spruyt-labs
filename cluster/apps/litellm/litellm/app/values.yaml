@@ -223,7 +223,7 @@ controllers:
       presidio-anonymizer:
         image:
           repository: ghcr.io/data-privacy-stack/presidio-anonymizer
-          tag: "2.2.362@sha256:a10a12a2a613d13cf29d3ad3641e3258444dd8c90403dd644a0a114c472c2483"
+          tag: "2.2.366@sha256:b4d9ec900135c694b84353e03e1abd5127ccdfcd916d32db73002c28f0eaddc7"
           pullPolicy: IfNotPresent
         probes:
           startup:
