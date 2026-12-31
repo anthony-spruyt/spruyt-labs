@@ -21,7 +21,7 @@ controllers:
       dbhub:
         image:
           repository: docker.io/bytebase/dbhub
-          tag: 2.4.1@sha256:3152e6990d17221bff7e85c04516ccf3155e1d39a38e2b28a36ea449ac493fae
+          tag: 2.6.0@sha256:2b9bb42ca1c68e1445c743abba433b65c715e2c077b8fd3086608c6cb429324e
           pullPolicy: IfNotPresent
         args:
           - --transport
