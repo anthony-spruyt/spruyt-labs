@@ -8,4 +8,4 @@
 apiVersion: v1alpha1
 kind: KubeNodeConfig
 annotations:
-  installerImage: factory.talos.dev/metal-installer-secureboot/{{ .SchematicID }}:v{{ trimPrefix "v" (default .TalosVersion .Node.TalosVersion) }}
+  installerImage: factory.talos.dev/metal-installer-secureboot/{{ .Node.ResolvedSchematicID }}:v{{ trimPrefix "v" (default .TalosVersion .Node.TalosVersion) }}
