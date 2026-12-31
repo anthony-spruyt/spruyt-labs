@@ -83,6 +83,8 @@ jobs:
               - 'cluster/apps/enshrouded/enshrouded/app/kustomization.yaml'
               - 'cluster/apps/observability/victoria-metrics-k8s-stack/app/vmrules/livemap.yaml'
               - 'cluster/apps/observability/victoria-metrics-k8s-stack/app/vmrules/kustomization.yaml'
+              # Script asserted by tests/ceph-sso-config.bats
+              - 'cluster/apps/rook-ceph/rook-ceph-cluster/app/release.yaml'
   kubeconform:
     name: "kubeconform"
     needs: "changes"
