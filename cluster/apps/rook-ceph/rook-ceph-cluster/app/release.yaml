@@ -89,29 +89,43 @@ spec:
                         # Create SAML admin user if not exists (Ceph Dashboard requires pre-created users)
                         # Uses --force-password to bypass password strength validation
                         # Password read from mounted secret file to avoid logging
-                        if ! ceph dashboard ac-user-show "$${SAML_ADMIN_EMAIL}" 2>/dev/null; then
+                        if ! ceph dashboard ac-user-show "$${SAML_ADMIN_EMAIL}" >/dev/null 2>&1; then
                           echo "Creating SAML admin user: $${SAML_ADMIN_EMAIL}"
-                          ceph dashboard ac-user-create "$${SAML_ADMIN_EMAIL}" --force-password -i /var/run/secrets/dashboard/password administrator
-                          echo "SAML admin user created"
+                          if ceph dashboard ac-user-create "$${SAML_ADMIN_EMAIL}" --force-password -i /var/run/secrets/dashboard/password administrator >/dev/null; then
+                            echo "SAML admin user created"
+                          else
+                            echo "ERROR: SAML admin user creation failed"
+                          fi
                         else
                           echo "SAML admin user already exists"
                         fi
 
-                        if ceph dashboard sso status 2>/dev/null | grep -q "SAML2 is enabled"; then
+                        sso_enabled() {
+                          ceph dashboard sso status 2>/dev/null | grep -qF 'SSO is "enabled" with "SAML2" protocol.'
+                        }
+
+                        if sso_enabled; then
                           echo "SAML SSO already configured"
                         else
                           echo "Waiting for Authentik SAML metadata endpoint..."
-                          until curl -sf https://auth.${EXTERNAL_DOMAIN}/application/saml/ceph-dashboard/metadata/ >/dev/null 2>&1; do
+                          # Setup gets the XML, not the URL: Ceph's own fetch does not work against this endpoint
+                          until metadata=$(curl -fsSL "https://auth.${EXTERNAL_DOMAIN}/application/saml/ceph-dashboard/metadata/") &&
+                            [[ $metadata == "<"*IDPSSODescriptor* ]]; do
                             echo "Authentik not ready yet, retrying in 30s..."
                             sleep 30
                           done
                           echo "Authentik is ready. Configuring SAML SSO..."
-                          ceph dashboard sso setup saml2 \
+                          # Setup prints the stored settings, so its stdout is dropped
+                          if ceph dashboard sso setup saml2 \
                             "https://ceph.lan.${EXTERNAL_DOMAIN}" \
-                            "https://auth.${EXTERNAL_DOMAIN}/application/saml/ceph-dashboard/metadata/" \
-                            "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress"
-                          ceph dashboard sso enable saml2
-                          echo "SAML SSO configured successfully"
+                            "$metadata" \
+                            "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress" >/dev/null &&
+                            ceph dashboard sso enable saml2 >/dev/null &&
+                            sso_enabled; then
+                            echo "SAML SSO configured successfully"
+                          else
+                            echo "ERROR: SAML SSO setup failed, continuing with the other dashboard settings"
+                          fi
                         fi
                         ceph dashboard sso status
 
