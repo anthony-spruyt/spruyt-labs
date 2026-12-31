@@ -43,7 +43,7 @@ Two patch formats are in use:
 | `.yaml`     | Strategic merge patch. SOPS-decrypted, then `ref+` references resolved by `vals`. |
 | `.yaml.tpl` | Go template (sprout), then `ref+` resolved by `vals`. **Never SOPS-decrypted.**   |
 
-Anything secret that has to be interpolated into a larger string is exposed under `data:` in `topf.yaml` - which is itself resolved through vals - and read from the template as `.Data.<key>`. topf only detects a `ref+` at the start of a value, so a reference buried mid-string is silently left as literal text rather than failing.
+Anything secret that has to be interpolated into a larger string is exposed under `data:` in `topf.yaml` - which is itself resolved through vals - and read from the template as `.Data.<key>`. topf only calls `vals` on a file when some value in it starts with `ref+`, so don't rely on a reference buried mid-string: without such a value it is silently left as literal text rather than failing.
 
 ## Tasks
 
