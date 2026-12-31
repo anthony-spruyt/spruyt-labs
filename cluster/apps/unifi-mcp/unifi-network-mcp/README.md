@@ -57,7 +57,7 @@ After changing any `UNIFI_POLICY_*` variable, check the startup logs for `[polic
 
 `UNIFI_TOOL_REGISTRATION_MODE=eager` registers every tool, meta-tools included, up front. `lazy` is not used: it adds each module's tools to `tools/list` on first use, so the list changes with use and the LiteLLM drift check cannot track it.
 
-LiteLLM exposes the domain tools directly by name, plus `unifi_get_support_bundle`, and hides tools for hardware or features this site doesn't have, plus the meta-tools (the tool index and the execute and batch wrappers). `allowed_tools` decides what agents can call and `disallowed_tools` records the tools kept off, so a tool is in exactly one of the two lists.
+LiteLLM exposes the domain tools directly by name, plus `unifi_get_support_bundle`, and hides tools for hardware or features this site doesn't have, plus the meta-tools (the tool index and the read, change and disrupt wrappers). `allowed_tools` decides what agents can call and `disallowed_tools` records the tools kept off, so a tool is in exactly one of the two lists.
 
 ## Troubleshooting
 

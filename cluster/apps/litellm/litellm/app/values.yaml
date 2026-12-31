@@ -820,6 +820,7 @@ configMaps:
               - unifi_archive_alarm
               - unifi_archive_all_alarms
               - unifi_block_client
+              - unifi_compare_firewall_snapshots
               - unifi_configure_port_mirror
               - unifi_create_acl_rule
               - unifi_create_ap_group
@@ -965,6 +966,7 @@ configMaps:
               - unifi_rename_client
               - unifi_rename_device
               - unifi_reorder_firewall_policies
+              - unifi_save_firewall_snapshot
               - unifi_set_acl_rule_order
               - unifi_set_client_fixed_ap
               - unifi_set_client_ip_settings
@@ -1018,13 +1020,11 @@ configMaps:
               - unifi_upgrade_device
             disallowed_tools:
               - unifi_authorize_guest
-              - unifi_batch
-              - unifi_batch_cancel
-              - unifi_batch_status
+              - unifi_change
               - unifi_configure_port_aggregation
               - unifi_create_voucher
               - unifi_delete_backup
-              - unifi_execute
+              - unifi_disrupt
               - unifi_forget_client
               - unifi_get_client_sessions
               - unifi_get_pdu_outlets
@@ -1033,6 +1033,7 @@ configMaps:
               - unifi_list_matter_nodes
               - unifi_list_thread_networks
               - unifi_list_vouchers
+              - unifi_read
               - unifi_revoke_voucher
               - unifi_set_outlet_state
               - unifi_subscribe_events
