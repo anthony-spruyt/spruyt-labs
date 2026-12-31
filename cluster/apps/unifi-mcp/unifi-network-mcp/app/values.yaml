@@ -18,7 +18,7 @@ controllers:
       app:
         image:
           repository: ghcr.io/sirkirby/unifi-network-mcp
-          tag: 0.59.0@sha256:a6ef4e86cf7e5a9b9fe3a88e8b53f0c59d1d15bcbe3599faa14f3b5bd5496d19
+          tag: 0.63.0@sha256:d5a113c1b59068f8eea0bf78a63902c9e2f93e3a865d218ad65e164d01cb83b2
           pullPolicy: IfNotPresent
         env:
           - name: HOME
