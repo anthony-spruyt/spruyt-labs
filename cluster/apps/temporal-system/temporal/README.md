@@ -2,7 +2,7 @@
 
 ## Overview
 
-Durable, retryable workflow engine intended to take over job orchestration for the agent platform from n8n dispatch (#3045). Deployed from the official Temporal chart against its own CNPG cluster. No workloads use it yet.
+Durable, retryable workflow engine that runs the [agent-platform](../../agent-platform/README.md) workflows. Deployed from the official Temporal chart against its own CNPG cluster.
 
 ## Prerequisites
 
@@ -52,7 +52,7 @@ Temporal namespaces are declared under `server.config.namespaces.namespace` in `
 
 ### External webhooks
 
-Temporal has no webhook receiver. External callers (GitHub etc.) hit an intake service (n8n today) that verifies the payload and starts a workflow over gRPC.
+Temporal has no webhook receiver. External callers (GitHub etc.) hit an intake service (`agent-platform-web`) that verifies the payload and starts a workflow over gRPC.
 
 ### UI access
 

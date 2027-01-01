@@ -53,7 +53,7 @@ Rotated Secrets reach running workspaces within a couple of minutes: the Kata ag
 
 The shared set, in every template: `coder-workspace-env-common`, the `spruyt-labs-bot` SSH key and write-tier GitHub App token, Nexus pull auth, and Claude managed settings. Project env Secrets come after common in `env_from`, so their keys override common ones with the same name.
 
-Every workspace commits and runs `gh` as `spruyt-labs-bot`, the same identity as the write-tier Claude agents. In repos that require PR approval, the owner approves its PRs with their own account.
+Every workspace commits and runs `gh` as `spruyt-labs-bot`. In repos that require PR approval, the owner approves its PRs with their own account.
 
 `coder-workspace-ops` is a scoped-down cluster-admin (no Secrets, no RBAC/webhook/CRD writes); its ClusterRole is in `coder-workspaces/coder-workspaces/app/rbac.yaml`. The SOPS age key is synced from `flux-system` by an ExternalSecret.
 

@@ -2,8 +2,8 @@
 
 ## Overview
 
-Daily job that replaces the `spruyt-labs-bot` SSH key used by the write-tier Claude agents and every Coder workspace for Git push and commit signing. It registers a fresh ed25519 key on GitHub as both an auth and a signing key, deletes keys older than the grace period, patches `github-bot-ssh-key`, and force-syncs the consumers' ExternalSecrets. Consumer side:
-[claude-agents-shared](../../claude-agents-shared/README.md).
+Daily job that replaces the `spruyt-labs-bot` SSH key used by every Coder workspace for Git push and commit signing. It registers a fresh ed25519 key on GitHub as both an auth and a signing key, deletes keys older than the grace period, patches `github-bot-ssh-key`, and force-syncs the consumers' ExternalSecrets. Consumer side:
+`coder-workspaces/coder-workspaces/app/externalsecret-github-bot.yaml`.
 
 ## Prerequisites
 
@@ -13,7 +13,7 @@ Daily job that replaces the `spruyt-labs-bot` SSH key used by the write-tier Cla
 
 - The rotated secret is seeded here (`app/github-bot-ssh-key.sops.yaml`) with `kustomize.toolkit.fluxcd.io/ssa: IfNotPresent`, so Flux seeds it once and never overwrites the job's writes. Do not remove that annotation.
 - `FORCE_SYNC_NAMESPACES` must list every namespace with a `github-bot-ssh-key` ExternalSecret. A namespace left out still gets the key, but only on its ExternalSecret `refreshInterval`.
-- The force-sync permission comes from `claude-agents-shared/base/bot-ssh-key-rotation-rbac.yaml`, which binds this job's ServiceAccount in every agent namespace, and from `coder-workspaces/coder-workspaces/app/bot-ssh-key-rotation-rbac.yaml` for the workspaces.
+- The force-sync permission comes from `coder-workspaces/coder-workspaces/app/bot-ssh-key-rotation-rbac.yaml`, which binds this job's ServiceAccount in the workspace namespace.
 - `BotSSHKeyRotationFailed` / `BotSSHKeyRotationConsecutiveFailures` in `app/vmrule.yaml` alert on failures.
 
 ## References

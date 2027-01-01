@@ -20,14 +20,11 @@ Anthropic models use subscription (OAuth) passthrough (`forward_client_headers_t
 
 Create one virtual key per consumer in the admin UI (`https://litellm.${EXTERNAL_DOMAIN}`) with its own budget and rate limits. Keys live in Postgres.
 
-| Consumer          | Secret Location                                            | Secret Key    | Injected As                                                 |
-| ----------------- | ---------------------------------------------------------- | ------------- | ----------------------------------------------------------- |
-| Claude agent pods | `litellm-credentials` in each `claude-agents-*` namespace  | `virtual-key` | `LITELLM_API_KEY`, referenced by `ANTHROPIC_CUSTOM_HEADERS` |
-| Coder workspaces  | `coder-workspace-env-*` SOPS secrets in `coder-workspaces` | —             | `LITELLM_API_KEY` and `ANTHROPIC_CUSTOM_HEADERS`            |
-| Dev containers    | `~/.secrets/.env.*` (see `DEVELOPMENT.md`)                 | —             | `LITELLM_API_KEY` and `ANTHROPIC_CUSTOM_HEADERS`            |
-
-Agent pods get `LITELLM_API_KEY`, `ANTHROPIC_CUSTOM_HEADERS` and `ANTHROPIC_BASE_URL` injected by `cluster/apps/kyverno/policies/app/inject-claude-agent-config.yaml`, not by their own manifests. `ANTHROPIC_CUSTOM_HEADERS` uses `$(LITELLM_API_KEY)`, so it must stay listed after it, and the policy writes it as `\\$(LITELLM_API_KEY)` so Kyverno doesn't try to substitute it. The subscription login is
-set per credential in n8n (`claudeCodeK8s*` credentials, "Claude OAuth Credentials" field).
+| Consumer          | Secret Location                                            | Secret Key                                     | Injected As                                      |
+| ----------------- | ---------------------------------------------------------- | ---------------------------------------------- | ------------------------------------------------ |
+| Claude agent pods | `agent-credentials` in `agent-platform-agents`             | `litellm-key-read`, `litellm-key-cluster-read` | The pod spec the agent-platform worker builds    |
+| Coder workspaces  | `coder-workspace-env-*` SOPS secrets in `coder-workspaces` | —                                              | `LITELLM_API_KEY` and `ANTHROPIC_CUSTOM_HEADERS` |
+| Dev containers    | `~/.secrets/.env.*` (see `DEVELOPMENT.md`)                 | —                                              | `LITELLM_API_KEY` and `ANTHROPIC_CUSTOM_HEADERS` |
 
 ### Database credentials
 

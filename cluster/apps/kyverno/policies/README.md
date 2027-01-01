@@ -15,7 +15,7 @@ HelmReleases in `kube-system` are never mutated and fall back to helm-controller
 
 ### inject-claude-agent-config
 
-Injects credentials, MCP config, settings profiles, plugin bootstrap and repo clone init containers into agent pods. Documented with the agent design in [claude-agents-shared](../../claude-agents-shared/README.md).
+Injects credentials, MCP config, settings profiles, plugin bootstrap and repo clone init containers into agent pods.
 
 ### set-agent-deadline
 

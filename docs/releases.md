@@ -8,7 +8,7 @@ Every container image in this repository is released by [release-please](https:/
 | --------------------- | --------------------------- | ----------------------------------------- |
 | shutdown-orchestrator | `cmd/shutdown-orchestrator` | `docker.io/aspruyt/shutdown-orchestrator` |
 
-[`kata-tap-qdisc-fix`](https://github.com/anthony-spruyt/kata-tap-qdisc-fix) and [`mcp-header-proxy`](https://github.com/anthony-spruyt/mcp-header-proxy) are deployed here but built and released from their own repositories, under the same image names.
+[`kata-tap-qdisc-fix`](https://github.com/anthony-spruyt/kata-tap-qdisc-fix) is deployed here but built and released from its own repository, under the same image name.
 
 ## How a release happens
 

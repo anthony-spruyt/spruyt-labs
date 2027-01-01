@@ -26,15 +26,5 @@ configMapGenerator:
     namespace: n8n-system
     files:
       - values.yaml
-  - name: n8n-prompts
-    namespace: n8n-system
-    options:
-      disableNameSuffixHash: true
-    files:
-      - prompts/dispatcher-renovate-fix-prompt.md
-      - prompts/dispatcher-renovate-triage-prompt.md
-      - prompts/dispatcher-sre-health-check-prompt.md
-      - prompts/dispatcher-sre-triage-prompt.md
-      - prompts/dispatcher-validate-prompt.md
 configurations:
   - ./kustomizeconfig.yaml

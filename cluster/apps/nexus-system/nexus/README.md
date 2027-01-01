@@ -2,7 +2,7 @@
 
 ## Overview
 
-Pull-through cache for apt, container images, npm, PyPI and NuGet, plus the envbuilder/kaniko layer cache, so Coder workspace builds, agent pre-commit runs and dev PCs don't hit upstream registries each time (#968). Nexus serves plain HTTP in-cluster; Traefik terminates TLS for LAN access at `nexus.lan.${EXTERNAL_DOMAIN}` (UI, apt, npm, PyPI, NuGet) and `nexus-docker.lan.${EXTERNAL_DOMAIN}`
+Pull-through cache for apt, container images, npm, PyPI and NuGet, plus the envbuilder/kaniko layer cache, so Coder workspace builds, agent package installs and dev PCs don't hit upstream registries each time (#968). Nexus serves plain HTTP in-cluster; Traefik terminates TLS for LAN access at `nexus.lan.${EXTERNAL_DOMAIN}` (UI, apt, npm, PyPI, NuGet) and `nexus-docker.lan.${EXTERNAL_DOMAIN}`
 (docker-group).
 
 > **Scope:** Only workspaces, agents and dev PCs use Nexus. Cluster image pulls (kubelet, Spegel, Flux OCIRepositories) stay on direct upstream paths — Nexus being down must never block bootstrap or Flux reconciliation.
