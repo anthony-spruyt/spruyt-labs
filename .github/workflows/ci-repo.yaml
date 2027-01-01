@@ -154,9 +154,15 @@ jobs:
           release: "${{ env.KYVERNO_VERSION }}"
       - name: "Test policies"
         run: |
-          # kyverno test exits 0 when it finds no tests
-          find cluster/apps -path '*/tests/*/kyverno-test.yaml' | grep -q .
-          kyverno test cluster/apps
+          set -o pipefail
+          kyverno test cluster/apps --require-tests --remove-color | tee "$RUNNER_TEMP/kyverno-test.out"
+          # kyverno test also passes resources the policy never matched
+          find cluster/apps -name kyverno-test.yaml -exec yq -N \
+            '.results[] | select(.result != "skip") | .policy + " /" + .kind + "/" + .resources[]' {} + |
+            while read -r policy resource; do
+              grep -F " $policy " "$RUNNER_TEMP/kyverno-test.out" | grep -F "$resource " | grep -q '│ Ok ' ||
+                { echo "$policy did not match $resource" >&2; exit 1; }
+            done
   bats-test:
     name: "bats-test"
     needs: "changes"
