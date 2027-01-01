@@ -2,7 +2,7 @@
 
 ## Overview
 
-Workflow engine and the control plane for the agent platform: it receives GitHub and Alertmanager webhooks and spawns Claude Code agent pods in the `claude-agents-*` namespaces ([claude-agents-shared](../../claude-agents-shared/README.md)). Runs in queue mode with separate main, worker and webhook deployments.
+Workflow engine for GitHub and Alertmanager webhooks. Claude Code agents are run by [agent-platform](../../agent-platform/README.md), not by n8n. Runs in queue mode with separate main, worker and webhook deployments.
 
 ## Operations
 
@@ -20,12 +20,9 @@ Paths that must work without a browser session are excluded in the blueprint's `
 
 For users with MFA enabled in n8n, disable it (`n8n mfa:disable --email=<email>` in the main pod) and rely on Authentik MFA instead.
 
-### Agent platform wiring
+### Retired agent workflows
 
-- **Prompts**: `app/prompts/*.md` become the `n8n-prompts` ConfigMap, mounted as a directory so edits reach running pods without a restart (the Dispatcher workflow reads them at run time).
-- **Agent MCP endpoint**: a [`mcp-header-proxy`](https://github.com/anthony-spruyt/mcp-header-proxy) sidecar is added to the webhook deployment by a postRenderer in `app/release.yaml` and exposed as port 8080 on the `n8n-webhook` Service. Agent pods call `n8n-webhook.n8n-system.svc:8080/mcp/agent-platform`.
-- **Workflows** (Dispatcher, callbacks, MCP Server, SRE schedule) live only in the n8n database; they are not in Git, so they are backed up only as part of the n8n database.
-- **Credentials** for the Claude Code node (one K8s credential per agent namespace, including the Claude subscription login) also live only in n8n.
+The old agent workflows (Dispatcher, callbacks, MCP Server, SRE schedule) still exist in n8n's database, but they can no longer start agents: the agent namespaces are gone. Workflows and Claude Code node credentials are not in Git, so they are backed up only as part of the n8n database.
 
 ### Task drain on shutdown
 

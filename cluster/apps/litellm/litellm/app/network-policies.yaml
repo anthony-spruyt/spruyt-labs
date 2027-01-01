@@ -28,39 +28,6 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-claude-agents-ingress
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/instance: litellm
-      app.kubernetes.io/name: litellm
-      app.kubernetes.io/controller: litellm
-  ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: claude-agents-read
-            k8s:managed-by: n8n-claude-code
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: claude-agents-spruyt-labs-read
-            k8s:managed-by: n8n-claude-code
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: claude-agents-spruyt-labs-sre
-            k8s:managed-by: n8n-claude-code
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: claude-agents-spruyt-labs-write
-            k8s:managed-by: n8n-claude-code
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: claude-agents-write
-            k8s:managed-by: n8n-claude-code
-      toPorts:
-        - ports:
-            - port: "4000"
-              protocol: TCP
----
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
   name: allow-agent-platform-ingress
 spec:
   endpointSelector:
