@@ -10,7 +10,7 @@ LAN-only UI for inspecting the cluster's Valkey instances, behind Authentik forw
 
 ### Connected instances
 
-Each Valkey instance has a dedicated `redisinsight` ACL user. Permissions differ per instance:
+Each Valkey instance has a dedicated `redisinsight` ACL user:
 
 | Instance         | Namespace | ACL            |
 | ---------------- | --------- | -------------- |

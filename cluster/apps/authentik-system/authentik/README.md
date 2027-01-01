@@ -332,6 +332,8 @@ Deleting a blueprint file only stops Authentik managing its objects; it does not
    "
    ```
 
+   If the instance shows `error` because the old worker took the apply task without having the file, run `apply_blueprint.send(<instance pk>)` from the same module instead. It also updates the status.
+
 4. Confirm the objects are gone, in the Authentik UI or with an `ak shell` ORM query.
 
 5. Delete the removal blueprint and its wiring in a follow-up commit.

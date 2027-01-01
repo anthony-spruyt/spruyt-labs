@@ -292,7 +292,6 @@ misconfigurations:
     paths:
       - cluster/apps/github-system/github-app-tokens/app/reader-role.yaml
       - cluster/apps/github-system/github-app-tokens/app/reader-role-litellm.yaml
-      - cluster/apps/traefik/traefik/app/mcp-api-keys-reader-rbac.yaml
       - cluster/apps/flux-system/flux-instance/app/sops-age-reader-rbac.yaml
 
   # ==============================================================================

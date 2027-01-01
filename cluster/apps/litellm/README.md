@@ -30,7 +30,7 @@ Create one virtual key per consumer in the admin UI (`https://litellm.${EXTERNAL
 
 The `litellm` Postgres login is ESO-generated (`sl_` prefix) into `litellm-cnpg-owner` by `litellm/app/cnpg-roles-eso.yaml`; nothing is in SOPS and superuser access is off. `bootstrap.initdb.secret` points CNPG at it, so CNPG no longer generates `litellm-cnpg-cluster-app`. `DATABASE_URL` interpolates `LITELLM_DB_PASSWORD` (`dependsOn` orders it first).
 
-The database is deliberately not a db-mcp source: it holds virtual keys, stored provider credentials and the UI-managed MCP server's token. Use `kubectl cnpg psql litellm-cnpg-cluster -n litellm -- -d litellm`.
+The database is deliberately not a db-mcp source: it holds virtual keys and stored provider credentials. Use `kubectl cnpg psql litellm-cnpg-cluster -n litellm -- -d litellm`.
 
 To rotate, delete both the Secret and the ExternalSecret (`kubectl -n litellm delete secret,externalsecret litellm-cnpg-owner`). Flux recreates the ExternalSecret with a new password and CNPG applies it. Then `kubectl -n litellm rollout restart deploy/litellm` - Reloader ignores a recreated Secret, and agents routed through LiteLLM lose it until the restart.
 
