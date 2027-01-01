@@ -48,7 +48,7 @@ Worth writing down:
 Runbooks must work when agents, MCP servers, and possibly the cluster itself are unavailable.
 
 - **Self-contained:** only tools in the devcontainer (`task`, `talosctl`, `kubectl`, `flux`, `terraform`).
-  No agents, MCP tools, or n8n.
+  No agents or MCP tools.
 - **Copy-pasteable:** numbered steps, exact commands, placeholders as `<node-name>`.
 - **Verify each stage:** after each major step, the command that proves it worked and what "good" looks like.
 - **State preconditions:** what must be up (e.g., "needs AWS creds", "needs Ceph healthy") before starting.
