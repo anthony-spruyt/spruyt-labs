@@ -1,0 +1,53 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: pss-restricted-defaults
+policies:
+  - ../../app/pss-restricted-defaults.yaml
+resources:
+  - resources.yaml
+values:
+  namespaces:
+    - metadata:
+        name: default
+        labels:
+          kubernetes.io/metadata.name: default
+    - metadata:
+        name: observability
+        labels:
+          kubernetes.io/metadata.name: observability
+    - metadata:
+        name: nut-system
+        labels:
+          kubernetes.io/metadata.name: nut-system
+    - metadata:
+        name: rook-ceph
+        labels:
+          kubernetes.io/metadata.name: rook-ceph
+results:
+  - isMutatingPolicy: true
+    policy: add-pss-restricted-defaults
+    kind: Pod
+    result: pass
+    resources:
+      - default/bare
+      - default/mixed
+      - default/explicit-init
+      - default/explicit-seccomp
+    patchedResources: patched.yaml
+  - isMutatingPolicy: true
+    policy: add-pss-restricted-defaults
+    kind: Deployment
+    result: pass
+    resources:
+      - default/bare
+    patchedResources: patched.yaml
+  - isMutatingPolicy: true
+    policy: add-pss-restricted-defaults
+    kind: Pod
+    result: skip
+    resources:
+      - observability/excluded
+      - nut-system/boot-critical
+      - rook-ceph/boot-critical

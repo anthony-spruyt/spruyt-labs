@@ -505,6 +505,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0003
@@ -512,6 +516,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0004
@@ -519,6 +527,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0011
@@ -526,6 +538,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0012
@@ -533,6 +549,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0013
@@ -540,30 +560,50 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0014
     paths:
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0015
     paths:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0016
     paths:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0018
     paths:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0020
@@ -571,6 +611,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0021
@@ -578,13 +622,24 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0022
+    paths:
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
   - id: AVD-KSV-0030
     paths:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0104
@@ -592,6 +647,9 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0106
@@ -599,6 +657,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0110
@@ -606,6 +668,10 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0118
@@ -613,6 +679,9 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
   - id: AVD-KSV-0125
@@ -620,5 +689,9 @@ misconfigurations:
       - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
       - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/patched.yaml
+      - cluster/apps/kyverno/policies/tests/pss-restricted-defaults/resources.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/remove-image-pull-secrets-policy/resources.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
       - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml

@@ -1,0 +1,42 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: remove-image-pull-secrets-policy
+policies:
+  - ../../app/remove-image-pull-secrets-policy.yaml
+resources:
+  - resources.yaml
+values:
+  namespaces:
+    - metadata:
+        name: default
+        labels:
+          kubernetes.io/metadata.name: default
+    - metadata:
+        name: nut-system
+        labels:
+          kubernetes.io/metadata.name: nut-system
+    - metadata:
+        name: rook-ceph
+        labels:
+          kubernetes.io/metadata.name: rook-ceph
+results:
+  - isMutatingPolicy: true
+    policy: remove-image-pull-secrets
+    kind: Pod
+    result: pass
+    resources:
+      - default/ghcr
+      - default/short-name
+      - default/docker-hub
+    patchedResources: patched.yaml
+  - isMutatingPolicy: true
+    policy: remove-image-pull-secrets
+    kind: Pod
+    result: skip
+    resources:
+      - default/other-registry
+      - default/no-secret
+      - nut-system/boot-critical
+      - rook-ceph/boot-critical

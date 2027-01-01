@@ -1,0 +1,82 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: ghcr
+  namespace: default
+spec:
+  imagePullSecrets:
+    - name: regcred
+  containers:
+    - name: app
+      image: ghcr.io/example/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: short-name
+  namespace: default
+spec:
+  imagePullSecrets:
+    - name: regcred
+  containers:
+    - name: app
+      image: busybox
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: docker-hub
+  namespace: default
+spec:
+  imagePullSecrets:
+    - name: regcred
+  containers:
+    - name: app
+      image: docker.io/example/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: other-registry
+  namespace: default
+spec:
+  imagePullSecrets:
+    - name: regcred
+  containers:
+    - name: app
+      image: registry.example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: no-secret
+  namespace: default
+spec:
+  containers:
+    - name: app
+      image: ghcr.io/example/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boot-critical
+  namespace: nut-system
+spec:
+  imagePullSecrets:
+    - name: regcred
+  containers:
+    - name: app
+      image: ghcr.io/example/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boot-critical
+  namespace: rook-ceph
+spec:
+  imagePullSecrets:
+    - name: regcred
+  containers:
+    - name: app
+      image: ghcr.io/example/app
