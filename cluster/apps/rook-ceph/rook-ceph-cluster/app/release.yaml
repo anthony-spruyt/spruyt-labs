@@ -98,9 +98,7 @@ spec:
                           echo "SAML admin user already exists"
                         fi
 
-                        # Configure Grafana and Alertmanager endpoints for dashboard integration
-                        # Note: Prometheus is configured via CephCluster CRD (prometheusEndpoint)
-                        # Grafana/Alertmanager must be set via CLI as they're not supported in the CRD
+                        # Set by CLI: the CephCluster CRD only covers Prometheus (prometheusEndpoint)
                         echo "Configuring Grafana and Alertmanager endpoints..."
                         ceph dashboard set-alertmanager-api-host 'http://vmalertmanager-victoria-metrics-k8s-stack.observability.svc.cluster.local:9093'
                         ceph dashboard set-grafana-api-url 'http://victoria-metrics-k8s-stack-grafana.observability.svc.cluster.local:80'

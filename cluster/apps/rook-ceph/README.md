@@ -126,7 +126,7 @@ Setup is skipped while SAML2 is enabled. After changing the provider certificate
 ```bash
 d=<domain>
 m=$(curl -fsSL "https://auth.$d/application/saml/ceph-dashboard/metadata/")
-grep -q IDPSSODescriptor <<<"$m" && ceph dashboard sso setup saml2 "https://ceph.lan.$d" "$m" "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress" >/dev/null
+grep -q IDPSSODescriptor <<<"$m" && ceph dashboard sso setup saml2 "https://ceph.lan.$d" "$m" "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress" >/dev/null || echo "Not updated"
 ```
 
 Don't run `sso disable` first: if the mgr restarts before setup, Ceph saves empty settings but reports SAML2 enabled.
