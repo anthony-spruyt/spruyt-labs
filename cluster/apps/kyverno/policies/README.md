@@ -4,27 +4,16 @@
 
 Cluster-wide Kyverno policies. Each policy's intent is in its manifest and `policies.kyverno.io/description` annotation; this README covers the behaviour that is easy to trip over. None of them apply in `kube-system` or `kyverno` (see [kyverno](../kyverno/README.md)).
 
+`kyverno test` cases live in `tests/`, in folders named after the policy file; Flux applies `app/` only.
+
 ## Policies
 
 ### add-helmrelease-defaults
 
-Fills in `timeout`, `install`, `upgrade` and `rollback` on HelmReleases using `+(anchor)` syntax, so any field set in a HelmRelease wins. `interval` is not defaulted; every HelmRelease sets it explicitly. Because the whole `install` / `upgrade` / `rollback` block is anchored, setting **any** key in one of them (for example `upgrade.crds`) drops all the other defaults for that block - copy the full
+Fills in `timeout`, `install`, `upgrade` and `rollback` on HelmReleases that do not set them, so a value set in a HelmRelease wins. `interval` is not defaulted; every HelmRelease sets it explicitly. Because `install`, `upgrade` and `rollback` are each defaulted as a whole block, setting **any** key in one of them (for example `upgrade.crds`) drops all the other defaults for that block - copy the full
 block when overriding.
 
 HelmReleases in `kube-system` are never mutated and fall back to helm-controller defaults (5m timeout), which is why `cilium` sets `timeout: 10m` itself.
-
-### inject-claude-agent-config
-
-Injects credentials, MCP config, settings profiles, plugin bootstrap and repo clone init containers into agent pods.
-
-### set-agent-deadline
-
-Paired with `validate-agent-deadline`. `set-agent-deadline` sets `activeDeadlineSeconds` on pods labelled `managed-by: n8n-claude-code` from their `agent-timeout` annotation, falling back to 3h when it is missing. `validate-agent-deadline` (Enforce) rejects any agent pod that still has no deadline, so a mutation failure blocks the pod rather than letting it run forever. Pods labelled
-`app: claude-code-persistent` are excluded from both. n8n's Claude Code node writes the `agent-timeout` annotation from the `timeout_seconds` its caller sends.
-
-### cleanup-agent-pods
-
-Hourly `ClusterCleanupPolicy` removing `Succeeded`/`Failed` agent pods that n8n did not delete. Needs the pod `delete` RBAC granted in the kyverno values.
 
 ### add-pss-restricted-defaults
 

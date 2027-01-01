@@ -18,6 +18,7 @@ resources:
   - ./network-policies.yaml
   - ./restrict-privileged-to-coder-workspace-sa.yaml
   - ./talos-serviceaccount.yaml
+  - ./legacy/restrict-privileged-to-coder-workspace-sa.yaml
 configMapGenerator:
   - name: coder-workspace-claude-managed-settings
     files:

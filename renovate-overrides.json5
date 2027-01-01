@@ -132,6 +132,16 @@
       "sourceUrl": "https://github.com/anthony-spruyt/kata-tap-qdisc-fix"
     },
     {
+      "description": "The Kyverno CLI in CI must not get ahead of the chart appVersion. Ref #4781",
+      "matchDatasources": [
+        "github-releases"
+      ],
+      "matchPackageNames": [
+        "kyverno/kyverno"
+      ],
+      "dependencyDashboardApproval": true
+    },
+    {
       "description": "The VPA bootstrap CRD seed must not get ahead of the chart appVersion",
       "matchDatasources": [
         "github-tags"
@@ -173,19 +183,6 @@
         "velero/velero-plugin-for-aws"
       ],
       "groupName": "velero"
-    },
-    {
-      // Helm values use the short name, the Kyverno policy the fully-qualified
-      // one; Renovate splits one digest bump into two PRs. Ref #3076
-      "description": "Bump busybox in one PR regardless of how the image is referenced",
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "busybox",
-        "docker.io/library/busybox"
-      ],
-      "groupName": "busybox"
     },
     {
       // litellm-middleware#14 releases a compat fix before moving the pin; if that bump is still open, the LiteLLM one joins it. Ref #3399

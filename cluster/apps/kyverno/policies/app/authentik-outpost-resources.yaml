@@ -1,7 +1,7 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: authentik-outpost-resources
   annotations:
@@ -14,35 +14,30 @@ metadata:
       Deployments that don't already have resources set. Ensures outpost
       pods have Burstable QoS and VPA can generate recommendations.
 spec:
-  background: false
-  rules:
-    - name: inject-outpost-resources
-      match:
-        any:
-          - resources:
-              kinds:
-                - Deployment
-              operations:
-                - CREATE
-                - UPDATE
-              selector:
-                matchLabels:
-                  app.kubernetes.io/managed-by: goauthentik.io
-      preconditions:
-        all:
-          - key: "{{ request.object.spec.template.spec.containers[0].resources || `{}` | length(@) }}"
-            operator: Equals
-            value: 0
-      mutate:
-        patchStrategicMerge:
-          spec:
-            template:
-              spec:
-                containers:
-                  - name: "{{ request.object.spec.template.spec.containers[0].name }}"
-                    resources:
-                      requests:
-                        cpu: 5m
-                        memory: 32Mi
-                      limits:
-                        memory: 64Mi
+  failurePolicy: Fail
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    objectSelector:
+      matchLabels:
+        app.kubernetes.io/managed-by: goauthentik.io
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments]
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          size(object.spec.template.spec.containers[0].?resources.orValue({})) > 0 ? [] : [
+            JSONPatch{
+              op: "add",
+              path: "/spec/template/spec/containers/0/resources",
+              value: {
+                "requests": {"cpu": "5m", "memory": "32Mi"},
+                "limits": {"memory": "64Mi"}
+              }
+            }
+          ]

@@ -1,7 +1,7 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/validatingpolicy_v1.json
+apiVersion: policies.kyverno.io/v1
+kind: ValidatingPolicy
 metadata:
   name: restrict-privileged-to-coder-workspace-sa
   annotations:
@@ -10,28 +10,24 @@ metadata:
     policies.kyverno.io/severity: high
     policies.kyverno.io/subject: Pod
     policies.kyverno.io/description: >-
-      In the coder-workspaces namespace, privileged pods may only be created
-      by a coder-workspace* ServiceAccount (coder-workspace or
-      coder-workspace-ops). Defense in depth beyond PSA and the Kata VM
-      boundary.
+      Privileged pods in coder-workspaces must run as a workspace ServiceAccount.
 spec:
-  validationFailureAction: Enforce
-  background: false
-  rules:
-    - name: only-coder-workspace-sa-privileged
-      match:
-        any:
-          - resources:
-              kinds: [Pod]
-              namespaces: [coder-workspaces]
-              operations: [CREATE]
-      preconditions:
-        any:
-          - key: "{{ request.object.spec.containers[?securityContext.privileged == `true`] | length(@) }}"
-            operator: GreaterThan
-            value: 0
-      validate:
-        message: "Privileged pods in coder-workspaces require a 'coder-workspace*' ServiceAccount (coder-workspace or coder-workspace-ops)"
-        pattern:
-          spec:
-            serviceAccountName: "coder-workspace*"
+  failurePolicy: Fail
+  validationActions: [Deny]
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    namespaceSelector:
+      matchLabels:
+        kubernetes.io/metadata.name: coder-workspaces
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: [v1]
+        operations: [CREATE]
+        resources: [pods]
+  validations:
+    - expression: >-
+        !object.spec.containers.exists(c, c.?securityContext.?privileged.orValue(false)) ||
+        object.spec.?serviceAccountName.orValue("").startsWith("coder-workspace")
+      message: "Privileged pods in coder-workspaces require a 'coder-workspace*' ServiceAccount (coder-workspace or coder-workspace-ops)"

@@ -1,0 +1,82 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: labelled
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+        app.kubernetes.io/name: web
+    spec:
+      containers:
+        - name: app
+          image: example.com/app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: own-constraint
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+        app.kubernetes.io/name: web
+    spec:
+      topologySpreadConstraints:
+        - maxSkew: 2
+          topologyKey: topology.kubernetes.io/zone
+          whenUnsatisfiable: DoNotSchedule
+          labelSelector:
+            matchLabels:
+              app.kubernetes.io/name: web
+      containers:
+        - name: app
+          image: example.com/app
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: unlabelled
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+    spec:
+      containers:
+        - name: app
+          image: example.com/app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: excluded
+  namespace: flux-system
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+        app.kubernetes.io/name: web
+    spec:
+      containers:
+        - name: app
+          image: example.com/app

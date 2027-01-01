@@ -1,0 +1,24 @@
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: bare
+  namespace: default
+spec:
+  interval: 1h
+---
+apiVersion: helm.toolkit.fluxcd.io/v2
+kind: HelmRelease
+metadata:
+  name: own-values
+  namespace: default
+spec:
+  interval: 1h
+  timeout: 30m
+  install:
+    crds: Skip
+  rollback:
+    recreate: false
+  upgrade:
+    remediation:
+      retries: 5

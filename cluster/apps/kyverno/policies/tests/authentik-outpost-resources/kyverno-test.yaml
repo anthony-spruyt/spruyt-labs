@@ -1,0 +1,24 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: authentik-outpost-resources
+policies:
+  - ../../app/authentik-outpost-resources.yaml
+resources:
+  - resources.yaml
+results:
+  - isMutatingPolicy: true
+    policy: authentik-outpost-resources
+    kind: Deployment
+    result: pass
+    resources:
+      - default/outpost
+      - default/outpost-own-resources
+    patchedResources: patched.yaml
+  - isMutatingPolicy: true
+    policy: authentik-outpost-resources
+    kind: Deployment
+    result: skip
+    resources:
+      - default/not-an-outpost

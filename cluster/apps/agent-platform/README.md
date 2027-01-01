@@ -5,7 +5,7 @@
 Cluster side of the `anthony-spruyt/agent-platform` service, which replaces the n8n agent workflows (#3467). One image runs as two Deployments in `agent-platform`: `web` (Intake webhooks + AgentGateway MCP) and `worker` (Temporal workflows and activities). The worker starts short-lived Claude Code pods in `agent-platform-agents`. This directory holds the namespaces, RBAC, network policies, Kyverno
 guardrails, the two HelmReleases (bjw-s app-template) and their VPAs.
 
-The pod spec for agents (env, MCP config, settings, clone, deadline) is built in code by the worker, not injected by Kyverno. The runtime is the exception: it is a cluster isolation rule, so Kyverno sets `runtimeClassName: kata` on every pod in `agent-platform-agents` and each agent runs in its own Kata VM. None of the n8n-era agent policies (`managed-by: n8n-claude-code`) apply to these pods.
+The pod spec for agents (env, MCP config, settings, clone, deadline) is built in code by the worker, not injected by Kyverno. The runtime is the exception: it is a cluster isolation rule, so Kyverno sets `runtimeClassName: kata` on every pod in `agent-platform-agents` and each agent runs in its own Kata VM.
 
 ## Namespaces
 

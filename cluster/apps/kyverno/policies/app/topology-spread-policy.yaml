@@ -1,7 +1,7 @@
 ---
-# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/kyverno.io/clusterpolicy_v1.json
-apiVersion: kyverno.io/v1
-kind: ClusterPolicy
+# yaml-language-server: $schema=https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/policies.kyverno.io/mutatingpolicy_v1.json
+apiVersion: policies.kyverno.io/v1
+kind: MutatingPolicy
 metadata:
   name: add-default-topology-spread
   annotations:
@@ -15,79 +15,46 @@ metadata:
       (ScheduleAnyway) with maxSkew: 1 to ensure balanced pod distribution
       across nodes without blocking scheduling.
 spec:
-  background: false
-  rules:
-    - name: add-topology-spread-to-deployments
-      match:
-        any:
-          - resources:
-              kinds:
-                - Deployment
-              operations:
-                - CREATE
-                - UPDATE
-      exclude:
-        any:
-          - resources:
-              namespaces:
-                # Kubernetes system namespaces
-                - kube-system
-                - kube-public
-                - kube-node-lease
-                # GitOps and policy (don't mutate controllers)
-                - flux-system
-                - kyverno
-      preconditions:
-        all:
-          - key: "{{ request.object.spec.template.spec.topologySpreadConstraints || `[]` | length(@) }}"
-            operator: Equals
-            value: 0
-      mutate:
-        patchStrategicMerge:
-          spec:
-            template:
-              spec:
-                topologySpreadConstraints:
-                  - maxSkew: 1
-                    topologyKey: kubernetes.io/hostname
-                    whenUnsatisfiable: ScheduleAnyway
-                    labelSelector:
-                      matchLabels:
-                        app.kubernetes.io/name: '{{ request.object.spec.template.metadata.labels."app.kubernetes.io/name" || request.object.metadata.name }}'
-    - name: add-topology-spread-to-statefulsets
-      match:
-        any:
-          - resources:
-              kinds:
-                - StatefulSet
-              operations:
-                - CREATE
-                - UPDATE
-      exclude:
-        any:
-          - resources:
-              namespaces:
-                # Kubernetes system namespaces
-                - kube-system
-                - kube-public
-                - kube-node-lease
-                # GitOps and policy (don't mutate controllers)
-                - flux-system
-                - kyverno
-      preconditions:
-        all:
-          - key: "{{ request.object.spec.template.spec.topologySpreadConstraints || `[]` | length(@) }}"
-            operator: Equals
-            value: 0
-      mutate:
-        patchStrategicMerge:
-          spec:
-            template:
-              spec:
-                topologySpreadConstraints:
-                  - maxSkew: 1
-                    topologyKey: kubernetes.io/hostname
-                    whenUnsatisfiable: ScheduleAnyway
-                    labelSelector:
-                      matchLabels:
-                        app.kubernetes.io/name: '{{ request.object.spec.template.metadata.labels."app.kubernetes.io/name" || request.object.metadata.name }}'
+  failurePolicy: Fail
+  evaluation:
+    background:
+      enabled: false
+  matchConstraints:
+    namespaceSelector:
+      matchExpressions:
+        - key: kubernetes.io/metadata.name
+          operator: NotIn
+          values:
+            - kube-system
+            - kube-public
+            - kube-node-lease
+            - flux-system
+            - kyverno
+    resourceRules:
+      - apiGroups: [apps]
+        apiVersions: [v1]
+        operations: [CREATE, UPDATE]
+        resources: [deployments, statefulsets]
+  variables:
+    - name: name
+      expression: object.spec.template.?metadata.?labels[?"app.kubernetes.io/name"].orValue("")
+  mutations:
+    - patchType: JSONPatch
+      jsonPatch:
+        expression: >-
+          size(object.spec.template.spec.?topologySpreadConstraints.orValue([])) > 0 ? [] : [
+            JSONPatch{
+              op: "add",
+              path: "/spec/template/spec/topologySpreadConstraints",
+              value: [{
+                "maxSkew": dyn(1),
+                "topologyKey": dyn("kubernetes.io/hostname"),
+                "whenUnsatisfiable": dyn("ScheduleAnyway"),
+                "labelSelector": dyn({
+                  "matchLabels": {
+                    "app.kubernetes.io/name": variables.name == "" ? object.metadata.name : variables.name
+                  }
+                })
+              }]
+            }
+          ]
