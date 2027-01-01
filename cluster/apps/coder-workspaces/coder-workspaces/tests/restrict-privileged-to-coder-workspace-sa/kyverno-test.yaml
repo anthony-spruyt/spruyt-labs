@@ -1,0 +1,45 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: restrict-privileged-to-coder-workspace-sa
+policies:
+  - ../../app/restrict-privileged-to-coder-workspace-sa.yaml
+resources:
+  - resources.yaml
+values:
+  namespaces:
+    - metadata:
+        name: default
+        labels:
+          kubernetes.io/metadata.name: default
+    - metadata:
+        name: coder-workspaces
+        labels:
+          kubernetes.io/metadata.name: coder-workspaces
+results:
+  - isValidatingPolicy: true
+    policy: restrict-privileged-to-coder-workspace-sa
+    kind: Pod
+    result: pass
+    resources:
+      - coder-workspaces/workspace
+      - coder-workspaces/unprivileged
+  - isValidatingPolicy: true
+    policy: restrict-privileged-to-coder-workspace-sa
+    kind: Pod
+    result: fail
+    resources:
+      - coder-workspaces/wrong-account
+  - isValidatingPolicy: true
+    policy: restrict-privileged-to-coder-workspace-sa
+    kind: Pod
+    result: skip
+    resources:
+      - default/other-namespace
+  - isValidatingPolicy: true
+    policy: restrict-privileged-to-coder-workspace-sa
+    kind: Deployment
+    result: fail
+    resources:
+      - coder-workspaces/wrong-account

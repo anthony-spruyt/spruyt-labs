@@ -1,0 +1,80 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: workspace
+  namespace: coder-workspaces
+spec:
+  serviceAccountName: coder-workspace-ops
+  containers:
+    - name: app
+      image: example.com/app
+    - name: second
+      image: example.com/app
+      securityContext:
+        privileged: true
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: unprivileged
+  namespace: coder-workspaces
+spec:
+  serviceAccountName: default
+  containers:
+    - name: app
+      image: example.com/app
+    - name: second
+      image: example.com/app
+      securityContext:
+        privileged: false
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: wrong-account
+  namespace: coder-workspaces
+spec:
+  serviceAccountName: default
+  containers:
+    - name: app
+      image: example.com/app
+    - name: second
+      image: example.com/app
+      securityContext:
+        privileged: true
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: other-namespace
+  namespace: default
+spec:
+  serviceAccountName: default
+  containers:
+    - name: app
+      image: example.com/app
+    - name: second
+      image: example.com/app
+      securityContext:
+        privileged: true
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wrong-account
+  namespace: coder-workspaces
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+    spec:
+      containers:
+        - name: app
+          image: example.com/app
+          securityContext:
+            privileged: true

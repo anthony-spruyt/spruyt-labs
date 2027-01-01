@@ -1,0 +1,18 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: helmrelease-defaults
+policies:
+  - ../../app/helmrelease-defaults.yaml
+resources:
+  - resources.yaml
+results:
+  - isMutatingPolicy: true
+    policy: add-helmrelease-defaults
+    kind: HelmRelease
+    result: pass
+    resources:
+      - default/bare
+      - default/own-values
+    patchedResources: patched.yaml

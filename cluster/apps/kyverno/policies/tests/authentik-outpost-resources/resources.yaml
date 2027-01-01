@@ -1,0 +1,66 @@
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outpost
+  namespace: default
+  labels:
+    app.kubernetes.io/managed-by: goauthentik.io
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+    spec:
+      containers:
+        - name: proxy
+          image: example.com/proxy
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: outpost-own-resources
+  namespace: default
+  labels:
+    app.kubernetes.io/managed-by: goauthentik.io
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+    spec:
+      containers:
+        - name: proxy
+          image: example.com/proxy
+          resources:
+            requests:
+              cpu: 1
+              memory: 1Gi
+            limits:
+              memory: 2Gi
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: not-an-outpost
+  namespace: default
+  labels:
+    app.kubernetes.io/managed-by: Helm
+spec:
+  selector:
+    matchLabels:
+      app: x
+  template:
+    metadata:
+      labels:
+        app: x
+    spec:
+      containers:
+        - name: proxy
+          image: example.com/proxy

@@ -1,0 +1,41 @@
+---
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: topology-spread-policy
+policies:
+  - ../../app/topology-spread-policy.yaml
+resources:
+  - resources.yaml
+values:
+  namespaces:
+    - metadata:
+        name: default
+        labels:
+          kubernetes.io/metadata.name: default
+    - metadata:
+        name: flux-system
+        labels:
+          kubernetes.io/metadata.name: flux-system
+results:
+  - isMutatingPolicy: true
+    policy: add-default-topology-spread
+    kind: Deployment
+    result: pass
+    resources:
+      - default/labelled
+      - default/own-constraint
+    patchedResources: patched.yaml
+  - isMutatingPolicy: true
+    policy: add-default-topology-spread
+    kind: StatefulSet
+    result: pass
+    resources:
+      - default/unlabelled
+    patchedResources: patched.yaml
+  - isMutatingPolicy: true
+    policy: add-default-topology-spread
+    kind: Deployment
+    result: skip
+    resources:
+      - flux-system/excluded

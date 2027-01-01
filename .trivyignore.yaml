@@ -485,7 +485,7 @@ misconfigurations:
 
   # ==============================================================================
   # Coder Workspaces - privileged pods for rootful podman inside Kata VM.
-  # Kata VM is the isolation boundary; Kyverno ClusterPolicy restricts who can
+  # Kata VM is the isolation boundary; Kyverno ValidatingPolicy restricts who can
   # create privileged pods in coder-workspaces ns to the coder-workspace SA.
   # ==============================================================================
   - id: AVD-KSV-0017  # Privileged container
@@ -496,3 +496,129 @@ misconfigurations:
     paths:
       - cluster/apps/coder-system/coder-template-sync/app/templates/devcontainer/main.tf
       - cluster/apps/coder-workspaces/**
+
+  # ==============================================================================
+  # Kyverno test fixtures - read by `kyverno test`, never applied to a cluster
+  # ==============================================================================
+  - id: AVD-KSV-0001
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0003
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0004
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0011
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0012
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0013
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0014
+    paths:
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0015
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0016
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0018
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0020
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0021
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0030
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0104
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0106
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0110
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0118
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
+  - id: AVD-KSV-0125
+    paths:
+      - cluster/apps/coder-workspaces/coder-workspaces/tests/restrict-privileged-to-coder-workspace-sa/resources.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/patched.yaml
+      - cluster/apps/kyverno/policies/tests/authentik-outpost-resources/resources.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/patched.yaml
+      - cluster/apps/kyverno/policies/tests/topology-spread-policy/resources.yaml
