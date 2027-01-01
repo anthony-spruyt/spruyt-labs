@@ -20,7 +20,7 @@ jobs:
       bats: "${{ steps.filter.outputs.bats }}"
     steps:
       - name: Harden Runner
-        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@d5021ead3a71cf26e4781ad3850384938b8ce07b # main
+        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@7a61f9f152ff03f529fbee2697bbdf8cc70e4f81 # main
         with:
           allowed-endpoints: >-
             api.github.com:443
@@ -97,7 +97,7 @@ jobs:
       KUBERNETES_VERSION: "1.36.6"
     steps:
       - name: Harden Runner
-        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@d5021ead3a71cf26e4781ad3850384938b8ce07b # main
+        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@7a61f9f152ff03f529fbee2697bbdf8cc70e4f81 # main
         with:
           allowed-endpoints: >-
             api.github.com:443
@@ -138,7 +138,7 @@ jobs:
       KYVERNO_VERSION: "v1.19.2"
     steps:
       - name: Harden Runner
-        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@d5021ead3a71cf26e4781ad3850384938b8ce07b # main
+        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@7a61f9f152ff03f529fbee2697bbdf8cc70e4f81 # main
         with:
           allowed-endpoints: >-
             api.github.com:443
@@ -172,7 +172,7 @@ jobs:
       contents: "read"
     steps:
       - name: Harden Runner
-        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@d5021ead3a71cf26e4781ad3850384938b8ce07b # main
+        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@7a61f9f152ff03f529fbee2697bbdf8cc70e4f81 # main
         with:
           allowed-endpoints: >-
             api.github.com:443
@@ -213,7 +213,7 @@ jobs:
           - "infra/terraform/cloudflare"
     steps:
       - name: Harden Runner
-        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@d5021ead3a71cf26e4781ad3850384938b8ce07b # main
+        uses: anthony-spruyt/repo-operator/.github/actions/harden-runner@7a61f9f152ff03f529fbee2697bbdf8cc70e4f81 # main
         with:
           allowed-endpoints: >-
             api.github.com:443
