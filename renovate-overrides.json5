@@ -112,16 +112,6 @@
       "minimumGroupSize": 2
     },
     {
-      "description": "Fetch mcp-header-proxy release notes from its own repo. Ref #3274",
-      "matchDatasources": [
-        "docker"
-      ],
-      "matchPackageNames": [
-        "docker.io/aspruyt/mcp-header-proxy"
-      ],
-      "sourceUrl": "https://github.com/anthony-spruyt/mcp-header-proxy"
-    },
-    {
       "description": "Point own image changelogs at their release-please package directory. Ref #2684",
       "matchDatasources": [
         "docker"

@@ -22,7 +22,7 @@ own SecretStore. Each refresh starts from the App private key, so a failed refre
 
 ### Adding a consumer namespace
 
-1. In the consumer: a `SecretStore` pointing at `github-system` and an `ExternalSecret` for `github-bot-credentials` (see `claude-agents-shared/base/github-secret-store.yaml`).
+1. In the consumer: a `SecretStore` pointing at `github-system` and an `ExternalSecret` for `github-bot-credentials` (see `n8n-system/n8n/app/github-secret-store.yaml`).
 2. Here: a `reader-role-binding-<ns>.yaml` binding the consumer's reader ServiceAccount to the `github-token-reader` Role in `reader-role.yaml` (`litellm` has its own `reader-role-litellm.yaml`, limited to `github-bot-credentials`), listed in `app/kustomization.yaml`.
 
 ### Rotating an App private key

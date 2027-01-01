@@ -113,7 +113,7 @@ Per-signal endpoints share the one `otel.lan.<external-domain>` host but use dis
 
 ### SSH Key and Git Identity
 
-Local devcontainers commit as `spruyt-labs-bot`, the same identity as Coder workspaces and the Claude agents, so the owner can approve its PRs with their own account. Run these on the host; VS Code copies `~/.gitconfig` into the container.
+Local devcontainers commit as `spruyt-labs-bot`, the same identity as Coder workspaces, so the owner can approve its PRs with their own account. Run these on the host; VS Code copies `~/.gitconfig` into the container.
 
 In a private browser window, sign in to GitHub as `spruyt-labs-bot`. Then generate and upload the key as an authentication key (choose `SSH` → `Generate a new SSH key`):
 

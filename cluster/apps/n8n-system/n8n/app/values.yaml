@@ -162,9 +162,6 @@ main:
     - name: github-credentials
       mountPath: /home/node/.n8n-files/secrets
       readOnly: true
-    - name: n8n-prompts
-      mountPath: /home/node/.n8n-files/prompts
-      readOnly: true
     - name: tmp
       mountPath: /tmp
   extraVolumes: &extraVolumes
@@ -184,15 +181,11 @@ main:
     - name: github-credentials
       secret:
         secretName: n8n-github-credentials
-    - name: n8n-prompts
-      configMap:
-        name: n8n-prompts
     - name: tmp
       emptyDir: {}
   deploymentAnnotations: &deploymentAnnotations
     secret.reloader.stakater.com/reload: "n8n-cnpg-owner,n8n-secrets,n8n-runner-auth"
     # Static name + subPath mount, so pods never pick up edits without a roll.
-    # Excludes n8n-prompts: directory mount, kubelet updates it live (see #1131)
     configmap.reloader.stakater.com/reload: "n8n-hooks"
   securityContext: &securityContext
     capabilities:

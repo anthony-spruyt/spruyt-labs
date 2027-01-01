@@ -37,8 +37,8 @@ Worth writing down:
   or one-time step, an external prerequisite, cross-component wiring, a credential to rotate, or a fix you had to
   debug to find. If you had to explain it in the commit body, it probably belongs in a README too.
 - Use `docs/templates/readme_template.md`. Overview is required; every other section only when it has real content.
-- **Shared READMEs:** when several apps share one design (e.g., `claude-agents-*`), put the doc at the shared level
-  (`claude-agents-shared/README.md`) and give each app a one-line pointer README.
+- **Shared READMEs:** when several apps share one design, put the doc at the shared level and give each app a one-line
+  pointer README.
 - **Namespace READMEs** (`cluster/apps/<ns>/README.md`) are fine for multi-app namespaces with shared architecture
   (e.g., `rook-ceph/`).
 - Never document generic `kubectl`/`flux`/`helm` commands. Only component-specific operations.
