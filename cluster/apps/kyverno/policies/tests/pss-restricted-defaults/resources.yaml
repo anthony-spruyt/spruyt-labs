@@ -1,0 +1,110 @@
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: bare
+  namespace: default
+spec:
+  initContainers:
+    - name: init
+      image: example.com/app
+  containers:
+    - name: app
+      image: example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: mixed
+  namespace: default
+spec:
+  securityContext:
+    runAsNonRoot: false
+  containers:
+    - name: explicit
+      image: example.com/app
+      securityContext:
+        allowPrivilegeEscalation: true
+        capabilities:
+          add: [CHOWN]
+    - name: unset
+      image: example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: explicit-init
+  namespace: default
+spec:
+  initContainers:
+    - name: init
+      image: example.com/app
+      securityContext:
+        allowPrivilegeEscalation: true
+        capabilities:
+          add: [CHOWN]
+  containers:
+    - name: app
+      image: example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: explicit-seccomp
+  namespace: default
+spec:
+  securityContext:
+    seccompProfile:
+      type: Localhost
+      localhostProfile: profiles/app.json
+  containers:
+    - name: app
+      image: example.com/app
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: bare
+  namespace: default
+spec:
+  selector:
+    matchLabels:
+      app: bare
+  template:
+    metadata:
+      labels:
+        app: bare
+    spec:
+      containers:
+        - name: app
+          image: example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: excluded
+  namespace: observability
+spec:
+  containers:
+    - name: app
+      image: example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boot-critical
+  namespace: nut-system
+spec:
+  containers:
+    - name: app
+      image: example.com/app
+---
+apiVersion: v1
+kind: Pod
+metadata:
+  name: boot-critical
+  namespace: rook-ceph
+spec:
+  containers:
+    - name: app
+      image: example.com/app

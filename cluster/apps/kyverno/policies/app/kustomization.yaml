@@ -5,6 +5,8 @@ kind: Kustomization
 resources:
   - ./authentik-outpost-resources.yaml
   - ./helmrelease-defaults.yaml
+  - ./pss-restricted-defaults.yaml
+  - ./remove-image-pull-secrets-policy.yaml
   - ./topology-spread-policy.yaml
   - ./verify-litellm-image.yaml
   - ./verify-litellm-image-vmrule.yaml
