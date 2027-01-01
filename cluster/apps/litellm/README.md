@@ -2,7 +2,7 @@
 
 ## Overview
 
-Single gateway for every LLM call and most MCP traffic in the cluster: Claude agent pods, Coder workspaces, n8n and dev containers all point `ANTHROPIC_BASE_URL` at it. It exposes Anthropic-compatible (`/v1/messages`) and OpenAI-compatible (`/v1/chat/completions`) APIs plus an MCP gateway at `/mcp`. `litellm-valkey` is its dedicated cache and router-state store. Proxy-side Python middleware comes
+Single gateway for every LLM call and most MCP traffic in the cluster: Claude agent pods, Coder workspaces and dev containers all point `ANTHROPIC_BASE_URL` at it. It exposes Anthropic-compatible (`/v1/messages`) and OpenAI-compatible (`/v1/chat/completions`) APIs plus an MCP gateway at `/mcp`. `litellm-valkey` is its dedicated cache and router-state store. Proxy-side Python middleware comes
 from [`anthony-spruyt/litellm-middleware`](https://github.com/anthony-spruyt/litellm-middleware).
 
 ## Prerequisites
@@ -87,7 +87,7 @@ CI on GitHub-hosted runners calls the `litellm` host over the Cloudflare tunnel 
 
 ### MCP servers
 
-MCP servers are declared under `mcp_servers:` in `config.yaml` (`litellm/app/values.yaml`, `configMaps.litellm-config`). Only `n8n` is still registered through the LiteLLM UI and persisted in Postgres, which is why `mcp` stays in `supported_db_objects`. Config-defined servers show in the UI as read-only; edit `values.yaml` instead.
+MCP servers are declared under `mcp_servers:` in `config.yaml` (`litellm/app/values.yaml`, `configMaps.litellm-config`). `supported_db_objects` includes `mcp`, so a server registered through the LiteLLM UI is persisted in Postgres and loaded too. Config-defined servers show in the UI as read-only; edit `values.yaml` instead.
 
 Each entry pins `server_id` and `alias`. Teams and access groups grant tools by server id, and tool names carry the alias as a prefix, so changing either breaks those grants and renames the tools. A DB row with the same `server_id` shadows the config entry, so delete the row once the entry is live.
 
@@ -114,7 +114,7 @@ Team settings (models, budget, MCP access) and access groups are declared in `li
 - Every team lists `models`, a non-empty list: the exact set of model names the team may request, matched against the requested name or its router alias target. An empty list would allow every model, so it is rejected. Use `all-proxy-models` for a team that may call everything.
 - `max_budget` (a number above 0) and `budget_duration` (such as `30d`) are set together or not at all. A team without them has no budget, and a budget set live but missing from the file is removed.
 - MCP access is granted on teams and access groups only; a key inherits its team's grants, so keys carry no MCP limits of their own.
-- Keys, users and team members, the model list and the `n8n` MCP server stay in the LiteLLM UI/DB.
+- Keys, users and team members and the model list stay in the LiteLLM UI/DB.
 - A listed object is compared on its managed fields only, and an omitted list field means empty: a grant that exists live but not in the file is a diff. The Job never deletes anything, so objects missing from the file are left alone.
 - Access groups match by `name` because LiteLLM generates their ids. Group membership is declared on the group (`team_ids`), not on the team.
 - To change policy, edit `access-policy.yml` and push. The ConfigMap name carries a content hash, so the Job spec changes, Flux recreates the Job (`kustomize.toolkit.fluxcd.io/force`) and it runs against the new file. After `ttlSecondsAfterFinished` the Job is removed and Flux recreates it at its next 4h reconcile, so it also runs periodically.

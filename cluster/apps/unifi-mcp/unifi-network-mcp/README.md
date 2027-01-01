@@ -33,7 +33,7 @@ of the two lists, keep the lists disjoint, and drop entries upstream removed. Ot
 
 ### LiteLLM registration
 
-The server is declared under `mcp_servers.unifi` in the LiteLLM `config.yaml` (`cluster/apps/litellm/litellm/app/values.yaml`), so a cluster rebuild restores it. Only `n8n` is still UI-managed, and LiteLLM's [README](../../litellm/README.md#mcp-servers) covers how to add a server.
+The server is declared under `mcp_servers.unifi` in the LiteLLM `config.yaml` (`cluster/apps/litellm/litellm/app/values.yaml`), so a cluster rebuild restores it. LiteLLM's [README](../../litellm/README.md#mcp-servers) covers how to add a server.
 
 Keep the entry's `server_id` and `alias`: grants reference the id and the `unifi-` tool prefix comes from the alias.
 

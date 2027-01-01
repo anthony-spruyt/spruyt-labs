@@ -2,7 +2,7 @@
 
 ## Overview
 
-Cluster-wide operator for every app database (authentik, n8n, coder, temporal, litellm). Backups go through the Barman Cloud plugin; see [plugin-barman-cloud](../plugin-barman-cloud/README.md) for the S3 wiring.
+Cluster-wide operator for every app database (authentik, coder, temporal, litellm). Backups go through the Barman Cloud plugin; see [plugin-barman-cloud](../plugin-barman-cloud/README.md) for the S3 wiring.
 
 ## kubectl cnpg Plugin
 

@@ -45,30 +45,6 @@ spec:
 apiVersion: operator.victoriametrics.com/v1beta1
 kind: VMServiceScrape
 metadata:
-  name: n8n
-  labels:
-    app.kubernetes.io/instance: victoria-metrics-k8s-stack
-spec:
-  selector:
-    matchLabels:
-      app.kubernetes.io/name: n8n
-      app.kubernetes.io/instance: n8n
-  namespaceSelector:
-    matchNames:
-      - n8n-system
-  endpoints:
-    - port: http
-      path: /metrics
-      interval: 30s
-      scrapeTimeout: 10s
-      relabelConfigs:
-        - sourceLabels: [__meta_kubernetes_service_name]
-          regex: n8n-webhook
-          action: drop
----
-apiVersion: operator.victoriametrics.com/v1beta1
-kind: VMServiceScrape
-metadata:
   name: cert-manager
   labels:
     app.kubernetes.io/instance: victoria-metrics-k8s-stack

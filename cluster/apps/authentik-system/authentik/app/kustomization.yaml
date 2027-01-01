@@ -35,7 +35,7 @@ configMapGenerator:
       - blueprints/grafana-sso.yaml
       - blueprints/vaultwarden-sso.yaml
       - blueprints/oauth-rotation-service-account.yaml
-      - blueprints/n8n-sso.yaml
+      - blueprints/n8n-sso-removal.yaml
       - blueprints/ceph-dashboard-sso.yaml
       - blueprints/coder-sso.yaml
       - blueprints/headlamp-sso.yaml

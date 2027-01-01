@@ -12,10 +12,9 @@ LAN-only UI for inspecting the cluster's Valkey instances, behind Authentik forw
 
 Each Valkey instance has a dedicated `redisinsight` ACL user. Permissions differ per instance:
 
-| Instance         | Namespace       | ACL                  |
-| ---------------- | --------------- | -------------------- |
-| `valkey`         | `valkey-system` | read-only (`+@read`) |
-| `litellm-valkey` | `litellm`       | full (`+@all`)       |
+| Instance         | Namespace | ACL            |
+| ---------------- | --------- | -------------- |
+| `litellm-valkey` | `litellm` | full (`+@all`) |
 
 The full-access ACL on `litellm-valkey` means RedisInsight can delete keys there.
 
@@ -27,8 +26,6 @@ All four must change together:
 2. An `allow-redisinsight-ingress` CNP on the instance.
 3. An egress CNP in `app/network-policies.yaml`.
 4. A ServiceAccount, `SecretStore`, `data` entry and `config.json` entry in `app/config-eso.yaml`, plus a RoleBinding subject in the instance's `secret-reader-rbac.yaml`. Give the entry a new fixed UUID `id`: RedisInsight deletes pre-seeded connections whose `id` disappears.
-
-For agent (MCP) access to a Valkey instance, see [db-mcp](../../db-mcp/db-mcp/README.md#adding-a-database).
 
 ### Service name
 

@@ -50,11 +50,6 @@ locals {
       }
     },
     {
-      subdomain      = "n8n"
-      service        = local.traefik_service
-      origin_request = { http2_origin = true, origin_server_name = "n8n.${var.zone_name}" }
-    },
-    {
       subdomain      = "vaultwarden"
       service        = local.traefik_service
       origin_request = { http2_origin = true, origin_server_name = "vaultwarden.${var.zone_name}", no_tls_verify = false, tls_timeout = 10 }

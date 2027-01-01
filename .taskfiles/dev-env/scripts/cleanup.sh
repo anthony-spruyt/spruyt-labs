@@ -24,9 +24,7 @@ tmp_dirs=(
   /tmp/claude-config
   /tmp/repo-operator
   /tmp/claude-plugins
-  /tmp/n8n-nodes-claude-code-cli
   /tmp/velero-chart
-  /tmp/n8n-chart
   /tmp/renovate
   /tmp/megalinter-reports
 )

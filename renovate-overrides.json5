@@ -66,26 +66,6 @@
       ]
     },
     {
-      "description": "Disable kubernetes manager for runner sidecar (version managed via kustomize images transformer)",
-      "matchManagers": [
-        "kubernetes"
-      ],
-      "matchPackageNames": [
-        "n8nio/runners"
-      ],
-      "pinDigests": false,
-      "enabled": false
-    },
-    {
-      // 2.39.x lacks the worker MCP toolkit fix (upstream #38069) that 2.38.7 backports and 2.40.0 ships.
-      // Drop once the pin is on 2.40.x. Ref #3075
-      "description": "Skip the n8n 2.39.x line (missing worker MCP toolkit fix)",
-      "matchDatasources": [
-        "custom.n8n-stable"
-      ],
-      "allowedVersions": "!/^2\\.39\\./"
-    },
-    {
       // Ceph tags x.0.z dev and x.1.z release candidates with no prerelease marker; x.2.z is stable.
       // versioning, not allowedVersions: the image-age preset owns allowedVersions and a later one replaces it.
       "description": "Only offer stable Ceph releases. Ref #3809",

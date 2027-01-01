@@ -67,14 +67,13 @@ Cluster works without these, but operating it is impaired.
 | observability    | grafana, kube-state-metrics, victoria-metrics-operator, vmagent, vmalert, vmalertmanager, vmsingle, victoria-logs-single, victoria-traces-single | Monitoring stack          |
 | reloader         | reloader                                                                                                                                         | Config reload on change   |
 | spegel           | spegel                                                                                                                                           | Container image caching   |
-| valkey-system    | valkey                                                                                                                                           | Redis-compatible cache    |
 | vaultwarden      | vaultwarden                                                                                                                                      | Password manager          |
 | velero           | velero, node-agent                                                                                                                               | Backup and DR             |
 | vpa-system       | admission-controller, recommender, updater                                                                                                       | Resource recommendations  |
 
 ### standard
 
-Explicitly set or inherited from the global default. Includes, among others: agent-platform (web, worker), coder, n8n and its CNPG cluster and poolers, litellm (except its Valkey), temporal, nexus, mosquitto, sungather, technitium-secondary, external-dns-technitium, csi-addons-controller-manager, snapshot-controller, hubble-relay, hubble-ui, hubble-generate-certs (CronJob), vector and
+Explicitly set or inherited from the global default. Includes, among others: agent-platform (web, worker), coder, litellm (except its Valkey), temporal, nexus, mosquitto, sungather, technitium-secondary, external-dns-technitium, csi-addons-controller-manager, snapshot-controller, hubble-relay, hubble-ui, hubble-generate-certs (CronJob), vector and
 node-exporter, the Ceph auxiliaries (crashcollector, exporter, tools, rgw, rook-discover, ceph-csi-controller-manager), every Authentik outpost, and all other CronJobs.
 
 ### low-priority
@@ -90,7 +89,6 @@ Can tolerate preemption.
 | headlamp-system  | headlamp                                                  | Kubernetes dashboard |
 | intel-gpu-plugin | drm-exporter                                              | GPU busy metrics     |
 | minecraft        | crafty-controller, bedrock-connect, mcxboxbroadcast       | Gaming servers       |
-| n8n-mcp          | n8n-mcp-server                                            | Agent tooling        |
 | observability    | mcp-victorialogs, mcp-victoriametrics, mcp-victoriatraces | Agent tooling        |
 | redisinsight     | redisinsight                                              | Redis GUI            |
 | terraform-mcp    | terraform-mcp                                             | Agent tooling        |

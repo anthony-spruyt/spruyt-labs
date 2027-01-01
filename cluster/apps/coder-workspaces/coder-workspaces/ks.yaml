@@ -16,7 +16,6 @@ spec:
     - name: bot-ssh-key-rotation
     - name: github-app-tokens
     - name: kyverno-policies
-    - name: n8n-mcp-server
     - name: nexus
   prune: true
   timeout: 5m

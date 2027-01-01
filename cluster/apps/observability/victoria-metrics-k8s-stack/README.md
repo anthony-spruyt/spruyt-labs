@@ -8,7 +8,7 @@ VMSingle, vmagent, vmalert, Alertmanager and Grafana for the whole cluster. The 
 
 ### Alert routing
 
-`app/alertmanager-config.yaml` routes on `severity`: every non-`Watchdog` alert also goes to the n8n SRE triage webhook, and everything goes to Discord. Webhook URLs and the bearer token are in `app/alertmanager-credentials.sops.yaml`. New rules only need a `severity` label; there is nothing to wire.
+`app/alertmanager-config.yaml` sends alerts to Discord and routes on `severity`: `critical` alerts are sent sooner and repeated more often. The webhook URL is in `app/alertmanager-credentials.sops.yaml`. New rules only need a `severity` label; there is nothing to wire.
 
 `vmalertmanager.spec.disableNamespaceMatcher: true` is required by the inhibit rules. Without it the operator silently scopes every inhibit rule to `namespace="observability"`, and cross-namespace inhibition stops working with no error.
 
