@@ -72,7 +72,13 @@ n="$(grep -cx curl "${work}/calls")"
 [[ "$*" =~ (^|\ )-[a-zA-Z]*L ]] || exit 0
 if [ -f "${work}/response-${n}" ]; then cat "${work}/response-${n}"; else cat "${work}/response"; fi
 EOF
-  printf '#!/bin/bash\nexit 0\n' >"${BIN}/sleep"
+  # The kill ends a wait loop that would otherwise never finish
+  cat >"${BIN}/sleep" <<'EOF'
+#!/bin/bash
+work="$(cd "$(dirname "$0")/.." && pwd)"
+echo sleep >>"${work}/calls"
+[ "$(grep -cx sleep "${work}/calls")" -lt 10 ] || kill "$PPID"
+EOF
   printf '#!/bin/bash\nexit 0\n' >"${BIN}/radosgw-admin"
   chmod +x "${BIN}"/*
 }
@@ -81,12 +87,12 @@ teardown() {
   rm -rf "${WORK}"
 }
 
-# Every outcome must reach the dashboard settings that follow, without printing records or metadata.
+# Every outcome must include the Grafana and Alertmanager settings, without printing records or metadata.
 run_script() {
   run env PATH="${BIN}:/usr/bin:/bin" SAML_ADMIN_EMAIL=admin@example.test \
     timeout 10 bash -c "$(<"${WORK}/script.sh")"
   echo "${output}"
-  [ "${status}" -eq 0 ]
+  [ "${status}" -eq "${1:-0}" ]
   [[ "${output}" == *"Grafana and Alertmanager endpoints configured"* ]]
   [[ "${output}" != *marker* ]]
 }
@@ -162,4 +168,11 @@ expect_setup_failure() {
   [ "$(calls curl)" -eq 6 ]
   [ "$(calls sso-setup)" -eq 1 ]
   [ "$(<"${WORK}/idp-metadata")" = "${METADATA}" ]
+}
+
+@test "metadata that never arrives does not hold back the dashboard settings" {
+  echo 'Bad Gateway' >"${WORK}/response"
+  # 143: the sleep stub killed the wait
+  run_script 143
+  [ "$(calls sso-setup)" -eq 0 ]
 }

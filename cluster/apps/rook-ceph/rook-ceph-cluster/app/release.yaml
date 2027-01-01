@@ -86,9 +86,7 @@ spec:
                           fi
                         done
 
-                        # Create SAML admin user if not exists (Ceph Dashboard requires pre-created users)
-                        # Uses --force-password to bypass password strength validation
-                        # Password read from mounted secret file to avoid logging
+                        # Ceph Dashboard needs its users created up front; --force-password skips the strength check
                         if ! ceph dashboard ac-user-show "$${SAML_ADMIN_EMAIL}" >/dev/null 2>&1; then
                           echo "Creating SAML admin user: $${SAML_ADMIN_EMAIL}"
                           if ceph dashboard ac-user-create "$${SAML_ADMIN_EMAIL}" --force-password -i /var/run/secrets/dashboard/password administrator >/dev/null; then
@@ -100,6 +98,18 @@ spec:
                           echo "SAML admin user already exists"
                         fi
 
+                        # Configure Grafana and Alertmanager endpoints for dashboard integration
+                        # Note: Prometheus is configured via CephCluster CRD (prometheusEndpoint)
+                        # Grafana/Alertmanager must be set via CLI as they're not supported in the CRD
+                        echo "Configuring Grafana and Alertmanager endpoints..."
+                        ceph dashboard set-alertmanager-api-host 'http://vmalertmanager-victoria-metrics-k8s-stack.observability.svc.cluster.local:9093'
+                        ceph dashboard set-grafana-api-url 'http://victoria-metrics-k8s-stack-grafana.observability.svc.cluster.local:80'
+                        ceph dashboard set-grafana-frontend-api-url 'https://grafana.lan.${EXTERNAL_DOMAIN}'
+                        # Disable SSL verification for internal cluster services (HTTP)
+                        ceph dashboard set-grafana-api-ssl-verify false
+                        ceph dashboard set-alertmanager-api-ssl-verify false
+                        echo "Grafana and Alertmanager endpoints configured"
+
                         sso_enabled() {
                           ceph dashboard sso status 2>/dev/null | grep -qF 'SSO is "enabled" with "SAML2" protocol.'
                         }
@@ -108,8 +118,8 @@ spec:
                           echo "SAML SSO already configured"
                         else
                           echo "Waiting for Authentik SAML metadata endpoint..."
-                          # Setup gets the XML, not the URL: Ceph's own fetch does not work against this endpoint
-                          until metadata=$(curl -fsSL "https://auth.${EXTERNAL_DOMAIN}/application/saml/ceph-dashboard/metadata/") &&
+                          # Setup gets the XML, not the URL: the endpoint answers Ceph's own client with 403
+                          until metadata=$(curl -fsSL --max-time 30 "https://auth.${EXTERNAL_DOMAIN}/application/saml/ceph-dashboard/metadata/") &&
                             [[ $metadata == "<"*IDPSSODescriptor* ]]; do
                             echo "Authentik not ready yet, retrying in 30s..."
                             sleep 30
@@ -124,22 +134,10 @@ spec:
                             sso_enabled; then
                             echo "SAML SSO configured successfully"
                           else
-                            echo "ERROR: SAML SSO setup failed, continuing with the other dashboard settings"
+                            echo "ERROR: SAML SSO setup failed"
                           fi
                         fi
                         ceph dashboard sso status
-
-                        # Configure Grafana and Alertmanager endpoints for dashboard integration
-                        # Note: Prometheus is configured via CephCluster CRD (prometheusEndpoint)
-                        # Grafana/Alertmanager must be set via CLI as they're not supported in the CRD
-                        echo "Configuring Grafana and Alertmanager endpoints..."
-                        ceph dashboard set-alertmanager-api-host 'http://vmalertmanager-victoria-metrics-k8s-stack.observability.svc.cluster.local:9093'
-                        ceph dashboard set-grafana-api-url 'http://victoria-metrics-k8s-stack-grafana.observability.svc.cluster.local:80'
-                        ceph dashboard set-grafana-frontend-api-url 'https://grafana.lan.${EXTERNAL_DOMAIN}'
-                        # Disable SSL verification for internal cluster services (HTTP)
-                        ceph dashboard set-grafana-api-ssl-verify false
-                        ceph dashboard set-alertmanager-api-ssl-verify false
-                        echo "Grafana and Alertmanager endpoints configured"
 
                         echo "Configuration complete. Sleeping..."
                         sleep infinity

@@ -121,6 +121,16 @@ security:
 
 The Ceph Dashboard SSO, RGW realm and Grafana/Alertmanager settings are applied by the `sso-config` init container patched into `rook-ceph-tools` via `postRenderers` in `rook-ceph-cluster/app/release.yaml`. Its image must match `cephImage.tag` in `values.yaml`. After changing its script, delete the toolbox pod so the init container runs again.
 
+Setup is skipped while SAML2 is enabled. After changing the provider certificate or URL, run in the toolbox:
+
+```bash
+d=<domain>
+m=$(curl -fsSL "https://auth.$d/application/saml/ceph-dashboard/metadata/")
+grep -q IDPSSODescriptor <<<"$m" && ceph dashboard sso setup saml2 "https://ceph.lan.$d" "$m" "http://schemas.xmlsoap.org/ws/2005/05/identity/claims/emailaddress" >/dev/null
+```
+
+Don't run `sso disable` first: if the mgr restarts before setup, Ceph saves empty settings but reports SAML2 enabled.
+
 ## Object Storage (RGW)
 
 Two object stores, each exposed through `ObjectBucketClaim` StorageClasses:
