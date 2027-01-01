@@ -152,8 +152,8 @@ global:
             path: vaultwarden-sso.yaml
           - key: oauth-rotation-service-account.yaml
             path: oauth-rotation-service-account.yaml
-          - key: n8n-sso.yaml
-            path: n8n-sso.yaml
+          - key: n8n-sso-removal.yaml
+            path: n8n-sso-removal.yaml
           - key: ceph-dashboard-sso.yaml
             path: ceph-dashboard-sso.yaml
           - key: headlamp-sso.yaml
@@ -182,7 +182,6 @@ authentik:
 postgresql:
   enabled: false
 
-# Disable bundled Redis - using external Valkey
 redis:
   enabled: false
 

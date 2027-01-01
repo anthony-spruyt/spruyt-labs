@@ -54,8 +54,6 @@ misconfigurations:
     paths:
       - cluster/apps/authentik-system/authentik/app/external-secrets-rbac.yaml
       - cluster/apps/authentik-system/authentik/app/oauth-secret-rotation/role.yaml
-      - cluster/apps/n8n-mcp/n8n-mcp-server/app/mcp-api-keys-reader-rbac.yaml
-      - cluster/apps/valkey-system/valkey/app/secret-reader-rbac.yaml
       - cluster/apps/cnpg-system/plugin-barman-cloud/app/secret-reader-rbac.yaml
       - cluster/apps/temporal-system/temporal/app/cnpg-roles-eso.yaml
       - cluster/apps/litellm/litellm-valkey/app/secret-reader-rbac.yaml
@@ -287,14 +285,6 @@ misconfigurations:
       - cluster/apps/minecraft/maintenance/role.yaml
 
   # ==============================================================================
-  # N8N hooks ConfigMap - JavaScript code for webhook processing
-  # ==============================================================================
-  # False positive - contains JavaScript code that READS email headers, not sensitive data
-  - id: AVD-KSV-01010
-    paths:
-      - cluster/apps/n8n-system/n8n/app/hooks-configmap.yaml
-
-  # ==============================================================================
   # GitHub App Tokens - reader RBAC
   # ==============================================================================
   # Reader roles need resourceName-scoped secret access (least-privilege)
@@ -302,7 +292,6 @@ misconfigurations:
     paths:
       - cluster/apps/github-system/github-app-tokens/app/reader-role.yaml
       - cluster/apps/github-system/github-app-tokens/app/reader-role-litellm.yaml
-      - cluster/apps/github-system/github-app-tokens/app/reader-role-binding-n8n.yaml
       - cluster/apps/traefik/traefik/app/mcp-api-keys-reader-rbac.yaml
       - cluster/apps/flux-system/flux-instance/app/sops-age-reader-rbac.yaml
 

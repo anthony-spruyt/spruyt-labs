@@ -16,15 +16,6 @@ spec:
         repeat_interval: 3h
         receiver: discord
         continue: false
-        routes:
-          - receiver: n8n-sre-triage
-            continue: true
-          - receiver: discord
-            continue: false
-      - receiver: n8n-sre-triage
-        matchers:
-          - alertname!="Watchdog"
-        continue: true
       - receiver: discord
         continue: true
   inhibit_rules:
@@ -58,16 +49,3 @@ spec:
             name: alertmanager-credentials
             key: discord-webhook-url
           send_resolved: true
-    - name: n8n-sre-triage
-      webhook_configs:
-        - url_secret:
-            name: alertmanager-credentials
-            key: n8n-webhook-url
-          http_config:
-            authorization:
-              type: Bearer
-              credentials:
-                name: alertmanager-credentials
-                key: n8n-webhook-bearer-token
-          send_resolved: true
-          max_alerts: 10

@@ -15,6 +15,5 @@ spec:
     - name: authentik
     - name: external-secrets
     - name: litellm-valkey
-    - name: valkey
   prune: true
   timeout: 5m

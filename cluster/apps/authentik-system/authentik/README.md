@@ -443,7 +443,7 @@ Worked OAuth2 examples: Grafana (`observability/victoria-metrics-k8s-stack/app/`
 
 ## Adding SSO via Proxy Provider (Forward-Auth)
 
-For applications that don't support OAuth2 natively (e.g., N8N Community Edition), use Authentik's Proxy Provider with Traefik forward-auth and standalone outposts.
+For applications that don't support OAuth2 natively (e.g., RedisInsight), use Authentik's Proxy Provider with Traefik forward-auth and standalone outposts.
 
 ### Architecture
 
@@ -592,7 +592,7 @@ patches:
 
 The address must be an FQDN - Traefik resolves it from its own namespace.
 
-**Outpost service naming:** Authentik creates services named `ak-outpost-<slug>` where slug is the lowercase, hyphenated outpost name. Example: "N8N Outpost" → `ak-outpost-n8n-outpost`.
+**Outpost service naming:** Authentik creates services named `ak-outpost-<slug>` where slug is the lowercase, hyphenated outpost name. Example: "RedisInsight Outpost" → `ak-outpost-redisinsight-outpost`.
 
 ### Step 4: Update Application Ingress
 
@@ -622,7 +622,7 @@ spec:
 
 The app's Kustomization must `dependsOn: authentik` so the outpost RBAC exists before Authentik tries to deploy the outpost.
 
-The outpost pod is covered by the app namespace's default-deny, so it needs its own CiliumNetworkPolicies (selector `app.kubernetes.io/managed-by: goauthentik.io`): Traefik ingress on 9000/9443, egress to `authentik-system` on 9000/9443, world 443 egress, and vmagent ingress on 9300. Copy the `allow-outpost-*` policies from `n8n-system/n8n/app/network-policies.yaml`.
+The outpost pod is covered by the app namespace's default-deny, so it needs its own CiliumNetworkPolicies (selector `app.kubernetes.io/managed-by: goauthentik.io`): Traefik ingress on 9000/9443, egress to `authentik-system` on 9000/9443, world 443 egress, and vmagent ingress on 9300. Copy the `allow-outpost-*` policies from `temporal-system/temporal/app/network-policies.yaml`.
 
 ### Step 6: Configure Application
 
@@ -635,15 +635,14 @@ The application receives trusted headers from Authentik:
 
 Configure the application to trust and use these headers for authentication.
 
-**N8N Example Files:**
+**RedisInsight Example Files:**
 
-| Component       | Location                                                 |
-| --------------- | -------------------------------------------------------- |
-| Blueprint       | `app/blueprints/n8n-sso.yaml`                            |
-| Outpost RBAC    | `n8n-system/n8n/app/authentik-outpost-rbac.yaml`         |
-| ForwardAuth     | `traefik/traefik/ingress/n8n-system/kustomization.yaml`  |
-| Ingress Routes  | `traefik/traefik/ingress/n8n-system/ingress-routes.yaml` |
-| Hooks ConfigMap | `n8n-system/n8n/app/hooks-configmap.yaml`                |
+| Component      | Location                                                    |
+| -------------- | ----------------------------------------------------------- |
+| Blueprint      | `app/blueprints/redisinsight-sso.yaml`                      |
+| Outpost RBAC   | `redisinsight/redisinsight/app/authentik-outpost-rbac.yaml` |
+| ForwardAuth    | `traefik/traefik/ingress/redisinsight/kustomization.yaml`   |
+| Ingress Routes | `traefik/traefik/ingress/redisinsight/ingress-routes.yaml`  |
 
 ## Adding SSO via SAML Provider
 
@@ -790,13 +789,13 @@ For applications with CLI-based SAML setup (like Ceph Dashboard), automation via
 
 ### SAML vs OAuth2 vs Proxy Provider
 
-| Aspect          | OAuth2 Provider      | Proxy Provider          | SAML Provider          |
-| --------------- | -------------------- | ----------------------- | ---------------------- |
-| App support     | Native OAuth2/OIDC   | Any (header-based)      | Native SAML2           |
-| Secrets needed  | Yes (client creds)   | No                      | No                     |
-| Outpost needed  | No                   | Yes (standalone)        | No                     |
-| Ingress changes | None                 | Forward-auth middleware | X-Forwarded-Proto only |
-| Common apps     | Grafana, Vaultwarden | N8N, apps without SSO   | Ceph Dashboard         |
+| Aspect          | OAuth2 Provider      | Proxy Provider                 | SAML Provider          |
+| --------------- | -------------------- | ------------------------------ | ---------------------- |
+| App support     | Native OAuth2/OIDC   | Any (header-based)             | Native SAML2           |
+| Secrets needed  | Yes (client creds)   | No                             | No                     |
+| Outpost needed  | No                   | Yes (standalone)               | No                     |
+| Ingress changes | None                 | Forward-auth middleware        | X-Forwarded-Proto only |
+| Common apps     | Grafana, Vaultwarden | RedisInsight, apps without SSO | Ceph Dashboard         |
 
 **Ceph Dashboard Example Files:**
 

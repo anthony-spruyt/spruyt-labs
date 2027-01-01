@@ -72,27 +72,6 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-n8n-ingress
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/instance: litellm
-      app.kubernetes.io/name: litellm
-      app.kubernetes.io/controller: litellm
-  ingress:
-    - fromEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: n8n-system
-            k8s:app.kubernetes.io/name: n8n
-      toPorts:
-        - ports:
-            - port: "4000"
-              protocol: TCP
----
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
   name: allow-access-policy-ingress
 spec:
   endpointSelector:
@@ -607,27 +586,6 @@ spec:
 apiVersion: cilium.io/v2
 kind: CiliumNetworkPolicy
 metadata:
-  name: allow-n8n-mcp-egress
-spec:
-  endpointSelector:
-    matchLabels:
-      app.kubernetes.io/instance: litellm
-      app.kubernetes.io/name: litellm
-      app.kubernetes.io/controller: litellm
-  egress:
-    - toEndpoints:
-        - matchLabels:
-            k8s:io.kubernetes.pod.namespace: n8n-mcp
-            k8s:app.kubernetes.io/name: n8n-mcp-server
-      toPorts:
-        - ports:
-            - port: "3000"
-              protocol: TCP
----
-# yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json
-apiVersion: cilium.io/v2
-kind: CiliumNetworkPolicy
-metadata:
   name: allow-db-mcp-egress
 spec:
   endpointSelector:
@@ -643,8 +601,6 @@ spec:
       toPorts:
         - ports:
             - port: "8080"
-              protocol: TCP
-            - port: "8002"
               protocol: TCP
 ---
 # yaml-language-server: $schema=https://kubernetes-schemas.pages.dev/cilium.io/ciliumnetworkpolicy_v2.json

@@ -34,7 +34,7 @@ locals {
   blog_host                   = var.zone_name
   blog_allowed_bot_categories = ["Search Engine Crawler", "Feed Fetcher", "Page Preview"]
 
-  github_webhook_hosts = ["flux-webhook.${var.zone_name}", "hooks.${var.zone_name}", "n8n.${var.zone_name}"]
+  github_webhook_hosts = ["flux-webhook.${var.zone_name}", "hooks.${var.zone_name}"]
 
   authentik_admin_expression = format(
     "lower(http.host) eq \"auth.%s\" and not ip.src in {%s} and (%s in {\"/api/v3\" \"/api/v3/\"} or %s)",

@@ -8,7 +8,6 @@ resources:
   - ./flux-instance-ocirepo.yaml
   - ./flux-operator-ocirepo.yaml
   - ./kyverno-ocirepo.yaml
-  - ./n8n-ocirepo.yaml
   - ./rook-ceph-cluster-ocirepo.yaml
   - ./rook-ceph-ocirepo.yaml
   - ./spegel-ocirepo.yaml

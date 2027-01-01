@@ -133,7 +133,7 @@ Ceph recovers from a single OSD or node loss on its own; `rook-ceph-tools` runs 
 
 ## Restore a PostgreSQL Database (CNPG)
 
-A CNPG `Cluster` only honours `bootstrap` when it is created. Restoring means creating the cluster with `bootstrap.recovery` instead of `bootstrap.initdb`. The steps below follow the n8n restore of December 2025; the commented block at the top of `cluster/apps/n8n-system/n8n/app/n8n-cnpg-cluster.yaml` is the template.
+A CNPG `Cluster` only honours `bootstrap` when it is created. Restoring means creating the cluster with `bootstrap.recovery` instead of `bootstrap.initdb`.
 
 **During a full rebuild, do this before Flux creates the cluster.** Otherwise Flux creates an empty database with `initdb` and you have to delete it first.
 

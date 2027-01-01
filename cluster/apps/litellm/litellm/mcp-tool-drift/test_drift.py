@@ -129,7 +129,7 @@ class ParseServersTest(unittest.TestCase):
         config = yaml.safe_load(values["configMaps"]["litellm-config"]["data"]["config.yaml"])
         servers = drift.parse_servers(config)
         self.assertEqual(len(servers), len(config["mcp_servers"]))
-        self.assertGreaterEqual(len(servers), 14)
+        self.assertGreaterEqual(len(servers), 13)
         self.assertEqual(len({s.server_id for s in servers}), len(servers))
 
 

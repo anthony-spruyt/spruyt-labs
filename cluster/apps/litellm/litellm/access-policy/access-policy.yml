@@ -65,10 +65,6 @@ teams:
     team_alias: local-dev-containers-spruyt-labs
     models:
       - all-proxy-models
-  - team_id: bed806dc-0559-4d1d-b7b7-2b633a84be1f
-    team_alias: n8n
-    models:
-      - all-proxy-models
   - team_id: 2425f9fe-0ee8-40e6-8c36-e2ff273c6aec
     team_alias: temporal
     models:
@@ -92,12 +88,6 @@ access_groups:
     team_ids:
       - 12871abf-c8e1-4fd8-b405-ed0ad22e82ac  # local-dev-containers-chromance
       - a5da236b-dc2c-4fa9-8bd5-28e37e29e28e  # local-dev-containers
-  - name: n8n-dev
-    mcp_server_ids:
-      - 9fdaba67-ef00-4ce5-bd9b-929236884987  # n8n, DB-managed
-    team_ids:
-      - 7b5d0841-52b7-453e-b111-ad2444aeb742  # coder-workspaces-spruyt-labs
-      - f2d8cdd7-da47-404c-8a13-67a39114e5ad  # local-dev-containers-spruyt-labs
   - name: readonly-dev
     mcp_server_ids:
       - 6a477489-a343-4aef-83bb-c6afb4c0b4c5  # context7
@@ -109,7 +99,6 @@ access_groups:
   - name: spruyt-labs-dba
     mcp_server_ids:
       - a9b58b0c-4242-42ab-b223-90e155f6d199  # postgres
-      - f2dfff85-9783-448c-bc56-7e4f29912989  # valkeyshared
     team_ids:
       - 7b5d0841-52b7-453e-b111-ad2444aeb742  # coder-workspaces-spruyt-labs
       - f2d8cdd7-da47-404c-8a13-67a39114e5ad  # local-dev-containers-spruyt-labs

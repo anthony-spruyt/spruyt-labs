@@ -2,7 +2,7 @@
 
 ## Overview
 
-Trace backend for Claude agents, Coder workspaces, n8n, LiteLLM, Traefik and Falcosidekick. Retention matches VictoriaLogs so trace spans and their log events age out together.
+Trace backend for Claude agents, Coder workspaces, LiteLLM, Traefik and Falcosidekick. Retention matches VictoriaLogs so trace spans and their log events age out together.
 
 ## Operations
 

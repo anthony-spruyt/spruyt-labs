@@ -4,7 +4,6 @@ locals {
     "@"         = 3600
     auth        = 1
     ha          = 1
-    n8n         = 3600
     vaultwarden = 1
   }
 

@@ -30,8 +30,6 @@ resources:
   - ./mosquitto
   - ./velero
   - ./cnpg-system
-  - ./valkey-system
-  - ./n8n-system
   - ./nexus-system
   - ./redisinsight
   - ./foundryvtt
@@ -46,7 +44,6 @@ resources:
   - ./github-system
   - ./brave-search-mcp
   - ./db-mcp
-  - ./n8n-mcp
   - ./terraform-mcp
   - ./unifi-mcp
   - ./unifi-system
