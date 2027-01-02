@@ -21,4 +21,4 @@ external_secrets_aws_tfc_trigger_pattern   = "infra/terraform/aws/external-secre
 cloudflare_tfc_workspace_name              = "cloudflare"
 cloudflare_tfc_working_directory           = "infra/terraform/cloudflare"
 cloudflare_tfc_trigger_pattern             = "infra/terraform/cloudflare/**"
-cloudflare_tfc_variables_version           = 2
+cloudflare_tfc_variables_version           = 3
