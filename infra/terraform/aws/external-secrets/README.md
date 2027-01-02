@@ -18,7 +18,7 @@ This Terraform workspace provisions AWS IAM resources for the External Secrets O
 
 1. Uncomment desired resources in `main.tf`
 2. Configure Terraform Cloud variable set with required variables
-3. Run `terraform init` and `terraform apply`
+3. Push a change under `infra/terraform/aws/external-secrets/` to `main`; Terraform Cloud then queues a run for the **external-secrets-aws** workspace, which waits for an apply. **New run** in the UI reuses the last code it received, which can be older than `main`.
 
 ### Variables
 

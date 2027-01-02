@@ -18,7 +18,7 @@ This Terraform workspace provisions AWS S3 object storage resources and IAM inte
 
 1. Uncomment all code in `main.tf` and `variables.tf`
 2. Configure Terraform Cloud variable set with required variables
-3. Run `terraform init` and `terraform apply`
+3. Push a change under `infra/terraform/aws/ceph-objectstore/` to `main`; Terraform Cloud then queues a run for the **ceph-objectstore-aws** workspace, which waits for an apply. **New run** in the UI reuses the last code it received, which can be older than `main`.
 
 ### Variables
 

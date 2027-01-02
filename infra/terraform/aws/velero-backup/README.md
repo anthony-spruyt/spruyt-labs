@@ -16,11 +16,11 @@ Before triggering any runs, configure a Variable Set in Terraform Cloud:
    - `project` (e.g., `spruyt-labs`)
    - `environment` (e.g., `prod`)
    - `aws_region` (e.g., `ap-southeast-4`)
-4. Attach the Variable Set to the **velero-backup** workspace.
+4. Attach the Variable Set to the **velero-backup-aws** workspace.
 
 ### Triggering Runs
 
-Push any change to the configured VCS branch (e.g., `main`); Terraform Cloud will automatically queue a run for the **velero-backup** workspace.
+Push a change under `infra/terraform/aws/velero-backup/` to `main`; Terraform Cloud then queues a run for the **velero-backup-aws** workspace, which waits for an apply. **New run** in the UI reuses the last code it received, which can be older than `main`.
 
 ### Post-Run Actions
 

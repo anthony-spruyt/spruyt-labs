@@ -14,11 +14,11 @@ Before triggering any runs, configure a Variable Set in Terraform Cloud:
    - `project` (e.g., `spruyt-labs`)
    - `environment` (e.g., `prod`)
    - `aws_region` (e.g., `ap-southeast-4`)
-4. Attach the Variable Set to the **cnpg-backup** workspace.
+4. Attach the Variable Set to the **cnpg-backup-aws** workspace.
 
 ### Triggering Runs
 
-Push any change to the configured VCS branch (e.g., `main`); Terraform Cloud will automatically queue a run for the **cnpg-backup** workspace.
+Push a change under `infra/terraform/aws/cnpg-backup/` to `main`; Terraform Cloud then queues a run for the **cnpg-backup-aws** workspace, which waits for an apply. **New run** in the UI reuses the last code it received, which can be older than `main`.
 
 ### Post-Run Actions
 
