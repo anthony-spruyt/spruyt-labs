@@ -70,6 +70,8 @@ Set on the `workspace-factory` TFC workspace, which copies them to this workspac
 
 When the home IP changes, update `cloudflare_home_ip` on workspace-factory, bump `cloudflare_tfc_variables_version`, then run the workspace-factory apply followed by the `cloudflare` apply.
 
+A workspace-factory apply does not start a run here. Push a change under this directory to start one: **New run** in the HCP Terraform UI reuses the last code it received, which can be older than `main`.
+
 `dns_verification` keys: `brevo_code`, `google_site`, `microsoft`, `twilio`, `dmarc_cloudflare_rua`, `nabu_casa_remote_ui_id`. Values are the token parts only (no `brevo-code:` / `MS=` prefixes, no `@dmarc-reports.cloudflare.net` suffix).
 
 ### API token permissions
