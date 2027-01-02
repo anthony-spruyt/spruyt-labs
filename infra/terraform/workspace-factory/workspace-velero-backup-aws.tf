@@ -15,7 +15,6 @@ data "aws_iam_policy_document" "velero_backup_tfc_aws_iam_policy" {
 module "velero_backup" {
   source                                  = "./modules/aws-workspace"
   aws_iam_policy_document                 = data.aws_iam_policy_document.velero_backup_tfc_aws_iam_policy.json
-  aws_region                              = var.aws_region
   tfc_trigger_pattern                     = var.velero_backup_aws_tfc_trigger_pattern
   tfc_vcs_repo_branch                     = var.tfc_vcs_repo_branch
   tfc_vcs_repo_github_app_installation_id = var.tfc_vcs_repo_github_app_installation_id

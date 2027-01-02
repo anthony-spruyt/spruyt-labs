@@ -4,10 +4,11 @@ data "tfe_project" "tfc_project" {
 }
 
 resource "tfe_workspace" "my_workspace" {
-  name              = var.tfc_workspace_name
-  organization      = var.tfc_organization_name
-  project_id        = data.tfe_project.tfc_project.id
-  working_directory = var.tfc_working_directory
+  name                = var.tfc_workspace_name
+  organization        = var.tfc_organization_name
+  project_id          = data.tfe_project.tfc_project.id
+  working_directory   = var.tfc_working_directory
+  speculative_enabled = false
   trigger_patterns = [
     var.tfc_trigger_pattern
   ]
@@ -17,7 +18,6 @@ resource "tfe_workspace" "my_workspace" {
     identifier                 = var.tfc_vcs_repo_identifier
     ingress_submodules         = var.tfc_vcs_repo_ingress_submodules
   }
-  force_delete = true
 }
 
 resource "tfe_variable" "cloudflare_api_token" {

@@ -1,9 +1,3 @@
-variable "tfc_hostname" {
-  type        = string
-  default     = "app.terraform.io"
-  description = "The hostname of the Terraform Cloud (TFC) or Terraform Enterprise (TFE) instance to use for workspace integration"
-}
-
 variable "tfc_organization_name" {
   type        = string
   description = "The name of the Terraform Cloud organization where the workspace will be created"

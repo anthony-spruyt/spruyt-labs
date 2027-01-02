@@ -25,12 +25,6 @@ variable "tfc_workspace_name" {
   description = "The name of the Terraform Cloud workspace to create and connect to AWS"
 }
 
-variable "aws_region" {
-  type        = string
-  default     = "ap-southeast-4" # ap-southeast-2 = Sydney ; ap-southeast-4 = Melbourne
-  description = "The AWS region in which to provision all resources"
-}
-
 variable "aws_iam_policy_document" {
   type        = string
   description = "The JSON-encoded AWS IAM policy document to be created and attached to the workload identity role"

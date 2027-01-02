@@ -17,7 +17,6 @@ resource "tfe_workspace" "my_workspace" {
     identifier                 = var.tfc_vcs_repo_identifier
     ingress_submodules         = var.tfc_vcs_repo_ingress_submodules
   }
-  force_delete = true
 }
 
 resource "tfe_variable" "enable_aws_provider_auth" {

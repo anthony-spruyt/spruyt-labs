@@ -9,9 +9,3 @@ variable "tfc_aws_audience" {
   default     = "aws.workload.identity"
   description = "The audience value to use in AWS workload identity tokens for Terraform Cloud"
 }
-
-variable "aws_region" {
-  type        = string
-  default     = "ap-southeast-4" # ap-southeast-2 = Sydney ; ap-southeast-4 = Melbourne
-  description = "The AWS region in which to provision all resources"
-}
