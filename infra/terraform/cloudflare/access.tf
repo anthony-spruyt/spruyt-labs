@@ -6,14 +6,6 @@ locals {
   access_team_name = trimsuffix(data.cloudflare_zero_trust_organization.this.auth_domain, ".cloudflareaccess.com")
 }
 
-removed {
-  from = cloudflare_zero_trust_access_service_token.litellm_ci
-
-  lifecycle {
-    destroy = false
-  }
-}
-
 # The name filter also matches partial names, and the lookup errors unless exactly one token matches
 data "cloudflare_zero_trust_access_service_token" "litellm_ci" {
   account_id = var.cloudflare_account_id
